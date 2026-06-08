@@ -424,9 +424,11 @@ void Preprocessor::recomputeCurLexerKind() {
   if (InCachingLexMode())
     CurLexerCallback = CLK_CachingLexer;
   else if (CurLexer)
-    CurLexerCallback = CurLexer->isDependencyDirectivesLexer()
-                           ? CLK_DependencyDirectivesLexer
-                           : CLK_Lexer;
+    CurLexerCallback = CurLexer->isPrebuiltTokenLexer()
+                           ? CLK_PrebuiltTokenLexer
+                           : CurLexer->isDependencyDirectivesLexer()
+                                 ? CLK_DependencyDirectivesLexer
+                                 : CLK_Lexer;
   else if (CurTokenLexer)
     CurLexerCallback = CLK_TokenLexer;
   else
