@@ -152,6 +152,13 @@ AArch64TargetInfo::AArch64TargetInfo(const llvm::Triple &Triple,
   HasFloat16 = true;
   HasStrictFP = true;
 
+  // __float128 is IEEE binary128 in fp128: the same type as long double on
+  // AArch64 Linux and the BSDs, fp128 libcalls where long double is double
+  // (Darwin, MinGW). Kairo's f128 lowers to it. Microsoft's mangler has no
+  // spelling for it, so MSVC targets stay without.
+  if (Triple.isArch64Bit() && !Triple.isWindowsMSVCEnvironment())
+    HasFloat128 = true;
+
   if (Triple.isArch64Bit())
     LongWidth = LongAlign = PointerWidth = PointerAlign = 64;
   else
@@ -482,7 +489,7 @@ void AArch64TargetInfo::getTargetDefines(const LangOptions &Opts,
   Builder.defineMacro("__ARM_SIZEOF_MINIMAL_ENUM", Opts.ShortEnums ? "1" : "4");
 
   // As X86 does: the macro is how code (compiler-rt's int_types.h included)
-  // detects __float128. Only Darwin sets HasFloat128 on AArch64.
+  // detects __float128.
   if (HasFloat128)
     Builder.defineMacro("__SIZEOF_FLOAT128__", "16");
 
@@ -1880,11 +1887,6 @@ DarwinAArch64TargetInfo::DarwinAArch64TargetInfo(const llvm::Triple &Triple,
 
   LongDoubleWidth = LongDoubleAlign = SuitableAlign = 64;
   LongDoubleFormat = &llvm::APFloat::IEEEdouble();
-
-  // __float128 is IEEE binary128 through fp128 libcalls, passed in q0/q1 as
-  // AArch64 Linux passes its long double. Kairo's f128 lowers to it.
-  if (!getTriple().isArch32Bit())
-    HasFloat128 = true;
 
   UseZeroLengthBitfieldAlignment = false;
 
