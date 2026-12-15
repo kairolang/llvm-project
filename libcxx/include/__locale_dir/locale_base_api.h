@@ -134,7 +134,11 @@
 //       (by providing global non-reserved names) and the new API. As we move individual platforms
 //       towards the new way of defining the locale base API, this should disappear since each platform
 //       will define those directly.
-#    include <__locale_dir/locale_base_api/ibm.h>
+// WASI: wasi-libc declares strtod_l/strtof_l/strtold_l under _GNU_SOURCE, and the
+//       definitions in ibm.h cannot redeclare them.
+#    if !defined(__wasi__)
+#      include <__locale_dir/locale_base_api/ibm.h>
+#    endif
 
 #    include <__locale_dir/locale_base_api/bsd_locale_fallbacks.h>
 
