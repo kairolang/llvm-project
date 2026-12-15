@@ -199,7 +199,7 @@ define i64 @test_lround_i64_f128(fp128 %x) nounwind {
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
 ; X86-NEXT:    pushl 8(%ebp)
-; X86-NEXT:    calll lroundl
+; X86-NEXT:    calll lroundf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
@@ -207,7 +207,7 @@ define i64 @test_lround_i64_f128(fp128 %x) nounwind {
 ;
 ; X64-LABEL: test_lround_i64_f128:
 ; X64:       # %bb.0: # %entry
-; X64-NEXT:    jmp lroundl@PLT # TAILCALL
+; X64-NEXT:    jmp lroundf128@PLT # TAILCALL
 ;
 ; GISEL-X86-LABEL: test_lround_i64_f128:
 ; GISEL-X86:       # %bb.0: # %entry

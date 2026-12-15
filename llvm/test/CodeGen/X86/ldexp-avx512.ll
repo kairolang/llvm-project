@@ -65,7 +65,7 @@ declare double @ldexp(double, i32) memory(none)
 define fp128 @testExpl(fp128 %x, i32 %exp) nounwind {
 ; CHECK-LABEL: testExpl:
 ; CHECK:       # %bb.0: # %entry
-; CHECK-NEXT:    jmp ldexpl@PLT # TAILCALL
+; CHECK-NEXT:    jmp ldexpf128@PLT # TAILCALL
 entry:
   %r = tail call fast fp128 @ldexpl(fp128 %x, i32 %exp)
   ret fp128 %r

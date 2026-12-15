@@ -555,7 +555,7 @@ define { fp128, i32 } @test_frexp_f128_i32(fp128 %a) nounwind {
 ; CHECK-NEXT:    mov r0, r1
 ; CHECK-NEXT:    mov r1, r2
 ; CHECK-NEXT:    mov r2, r12
-; CHECK-NEXT:    bl frexpl
+; CHECK-NEXT:    bl frexpf128
 ; CHECK-NEXT:    ldr.w r12, [sp, #4]
 ; CHECK-NEXT:    stm.w r4, {r0, r1, r2, r3, r12}
 ; CHECK-NEXT:    add sp, #8
@@ -571,7 +571,7 @@ define fp128 @test_frexp_f128_i32_only_use_fract(fp128 %a) nounwind {
 ; CHECK-NEXT:    sub sp, #8
 ; CHECK-NEXT:    add.w r12, sp, #4
 ; CHECK-NEXT:    str.w r12, [sp]
-; CHECK-NEXT:    bl frexpl
+; CHECK-NEXT:    bl frexpf128
 ; CHECK-NEXT:    add sp, #8
 ; CHECK-NEXT:    pop {r7, pc}
   %result = call { fp128, i32 } @llvm.frexp.f128.i32(fp128 %a)
@@ -586,7 +586,7 @@ define i32 @test_frexp_f128_i32_only_use_exp(fp128 %a) nounwind {
 ; CHECK-NEXT:    sub sp, #8
 ; CHECK-NEXT:    add.w r12, sp, #4
 ; CHECK-NEXT:    str.w r12, [sp]
-; CHECK-NEXT:    bl frexpl
+; CHECK-NEXT:    bl frexpf128
 ; CHECK-NEXT:    ldr r0, [sp, #4]
 ; CHECK-NEXT:    add sp, #8
 ; CHECK-NEXT:    pop {r7, pc}

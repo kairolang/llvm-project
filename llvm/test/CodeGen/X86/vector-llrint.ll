@@ -1706,7 +1706,7 @@ define <1 x i64> @llrint_v1i64_v1f128(<1 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
 ; X86-NEXT:    pushl 8(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
@@ -1722,7 +1722,7 @@ define <1 x i64> @llrint_v1i64_v1f128(<1 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 16(%ebp)
 ; X86-NOX87-NEXT:    pushl 12(%ebp)
 ; X86-NOX87-NEXT:    pushl 8(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %ebp, %esp
 ; X86-NOX87-NEXT:    popl %ebp
@@ -1731,21 +1731,21 @@ define <1 x i64> @llrint_v1i64_v1f128(<1 x fp128> %x) nounwind {
 ; SSE-LABEL: llrint_v1i64_v1f128:
 ; SSE:       # %bb.0:
 ; SSE-NEXT:    pushq %rax
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    popq %rcx
 ; SSE-NEXT:    retq
 ;
 ; AVX-LABEL: llrint_v1i64_v1f128:
 ; AVX:       # %bb.0:
 ; AVX-NEXT:    pushq %rax
-; AVX-NEXT:    callq llrintl@PLT
+; AVX-NEXT:    callq llrintf128@PLT
 ; AVX-NEXT:    popq %rcx
 ; AVX-NEXT:    retq
 ;
 ; AVX512DQ-LABEL: llrint_v1i64_v1f128:
 ; AVX512DQ:       # %bb.0:
 ; AVX512DQ-NEXT:    pushq %rax
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    popq %rcx
 ; AVX512DQ-NEXT:    retq
   %a = call <1 x i64> @llvm.llrint.v1i64.v1f128(<1 x fp128> %x)
@@ -1768,7 +1768,7 @@ define <2 x i64> @llrint_v2i64_v2f128(<2 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 20(%ebp)
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, %edi
 ; X86-NEXT:    movl %edx, %ebx
@@ -1776,7 +1776,7 @@ define <2 x i64> @llrint_v2i64_v2f128(<2 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 36(%ebp)
 ; X86-NEXT:    pushl 32(%ebp)
 ; X86-NEXT:    pushl 28(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %edx, 12(%esi)
 ; X86-NEXT:    movl %eax, 8(%esi)
@@ -1804,7 +1804,7 @@ define <2 x i64> @llrint_v2i64_v2f128(<2 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 20(%ebp)
 ; X86-NOX87-NEXT:    pushl 16(%ebp)
 ; X86-NOX87-NEXT:    pushl 12(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, %edi
 ; X86-NOX87-NEXT:    movl %edx, %ebx
@@ -1812,7 +1812,7 @@ define <2 x i64> @llrint_v2i64_v2f128(<2 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 36(%ebp)
 ; X86-NOX87-NEXT:    pushl 32(%ebp)
 ; X86-NOX87-NEXT:    pushl 28(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %edx, 12(%esi)
 ; X86-NOX87-NEXT:    movl %eax, 8(%esi)
@@ -1831,11 +1831,11 @@ define <2 x i64> @llrint_v2i64_v2f128(<2 x fp128> %x) nounwind {
 ; SSE-NEXT:    subq $40, %rsp
 ; SSE-NEXT:    movaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps %xmm1, %xmm0
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    movdqa %xmm0, (%rsp) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    punpcklqdq (%rsp), %xmm0 # 16-byte Folded Reload
 ; SSE-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -1847,11 +1847,11 @@ define <2 x i64> @llrint_v2i64_v2f128(<2 x fp128> %x) nounwind {
 ; AVX-NEXT:    subq $40, %rsp
 ; AVX-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX-NEXT:    vmovaps %xmm1, %xmm0
-; AVX-NEXT:    callq llrintl@PLT
+; AVX-NEXT:    callq llrintf128@PLT
 ; AVX-NEXT:    vmovq %rax, %xmm0
 ; AVX-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
 ; AVX-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX-NEXT:    callq llrintl@PLT
+; AVX-NEXT:    callq llrintf128@PLT
 ; AVX-NEXT:    vmovq %rax, %xmm0
 ; AVX-NEXT:    vpunpcklqdq (%rsp), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -1863,11 +1863,11 @@ define <2 x i64> @llrint_v2i64_v2f128(<2 x fp128> %x) nounwind {
 ; AVX512DQ-NEXT:    subq $40, %rsp
 ; AVX512DQ-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps %xmm1, %xmm0
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vpunpcklqdq (%rsp), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512DQ-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -1895,7 +1895,7 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 20(%ebp)
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -1903,7 +1903,7 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl %edi
 ; X86-NEXT:    pushl 32(%ebp)
 ; X86-NEXT:    pushl 28(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -1911,7 +1911,7 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 52(%ebp)
 ; X86-NEXT:    pushl 48(%ebp)
 ; X86-NEXT:    pushl 44(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, %edi
 ; X86-NEXT:    movl %edx, %ebx
@@ -1919,7 +1919,7 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 68(%ebp)
 ; X86-NEXT:    pushl 64(%ebp)
 ; X86-NEXT:    pushl 60(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %edx, 28(%esi)
 ; X86-NEXT:    movl %eax, 24(%esi)
@@ -1957,7 +1957,7 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 20(%ebp)
 ; X86-NOX87-NEXT:    pushl 16(%ebp)
 ; X86-NOX87-NEXT:    pushl 12(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NOX87-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -1965,7 +1965,7 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl %edi
 ; X86-NOX87-NEXT:    pushl 32(%ebp)
 ; X86-NOX87-NEXT:    pushl 28(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NOX87-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -1973,7 +1973,7 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 52(%ebp)
 ; X86-NOX87-NEXT:    pushl 48(%ebp)
 ; X86-NOX87-NEXT:    pushl 44(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, %edi
 ; X86-NOX87-NEXT:    movl %edx, %ebx
@@ -1981,7 +1981,7 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 68(%ebp)
 ; X86-NOX87-NEXT:    pushl 64(%ebp)
 ; X86-NOX87-NEXT:    pushl 60(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %edx, 28(%esi)
 ; X86-NOX87-NEXT:    movl %eax, 24(%esi)
@@ -2010,21 +2010,21 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; SSE-NEXT:    movaps %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps %xmm0, (%rsp) # 16-byte Spill
 ; SSE-NEXT:    movaps %xmm1, %xmm0
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps (%rsp), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    punpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Folded Reload
 ; SSE-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; SSE-NEXT:    movdqa %xmm0, (%rsp) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm1
 ; SSE-NEXT:    punpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm1 # 16-byte Folded Reload
 ; SSE-NEXT:    # xmm1 = xmm1[0],mem[0]
@@ -2039,21 +2039,21 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; AVX1-NEXT:    vmovaps %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps %xmm3, %xmm0
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps (%rsp), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX1-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX1-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX1-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -2068,21 +2068,21 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; AVX512-NEXT:    vmovaps %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps %xmm3, %xmm0
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps (%rsp), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX512-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -2097,21 +2097,21 @@ define <4 x i64> @llrint_v4i64_v4f128(<4 x fp128> %x) nounwind {
 ; AVX512DQ-NEXT:    vmovaps %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps %xmm3, %xmm0
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps (%rsp), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512DQ-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512DQ-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -2140,7 +2140,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 20(%ebp)
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2148,7 +2148,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl %edi
 ; X86-NEXT:    pushl 32(%ebp)
 ; X86-NEXT:    pushl 28(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2156,7 +2156,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 52(%ebp)
 ; X86-NEXT:    pushl 48(%ebp)
 ; X86-NEXT:    pushl 44(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2164,7 +2164,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 68(%ebp)
 ; X86-NEXT:    pushl 64(%ebp)
 ; X86-NEXT:    pushl 60(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2172,7 +2172,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 84(%ebp)
 ; X86-NEXT:    pushl 80(%ebp)
 ; X86-NEXT:    pushl 76(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2180,7 +2180,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 100(%ebp)
 ; X86-NEXT:    pushl 96(%ebp)
 ; X86-NEXT:    pushl 92(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2188,7 +2188,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 116(%ebp)
 ; X86-NEXT:    pushl 112(%ebp)
 ; X86-NEXT:    pushl 108(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %eax, %edi
 ; X86-NEXT:    movl %edx, %ebx
@@ -2196,7 +2196,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NEXT:    pushl 132(%ebp)
 ; X86-NEXT:    pushl 128(%ebp)
 ; X86-NEXT:    pushl 124(%ebp)
-; X86-NEXT:    calll llrintl
+; X86-NEXT:    calll llrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %edx, 60(%esi)
 ; X86-NEXT:    movl %eax, 56(%esi)
@@ -2250,7 +2250,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 20(%ebp)
 ; X86-NOX87-NEXT:    pushl 16(%ebp)
 ; X86-NOX87-NEXT:    pushl 12(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NOX87-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2258,7 +2258,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl %edi
 ; X86-NOX87-NEXT:    pushl 32(%ebp)
 ; X86-NOX87-NEXT:    pushl 28(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NOX87-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2266,7 +2266,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 52(%ebp)
 ; X86-NOX87-NEXT:    pushl 48(%ebp)
 ; X86-NOX87-NEXT:    pushl 44(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NOX87-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2274,7 +2274,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 68(%ebp)
 ; X86-NOX87-NEXT:    pushl 64(%ebp)
 ; X86-NOX87-NEXT:    pushl 60(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NOX87-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2282,7 +2282,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 84(%ebp)
 ; X86-NOX87-NEXT:    pushl 80(%ebp)
 ; X86-NOX87-NEXT:    pushl 76(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NOX87-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2290,7 +2290,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 100(%ebp)
 ; X86-NOX87-NEXT:    pushl 96(%ebp)
 ; X86-NOX87-NEXT:    pushl 92(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
 ; X86-NOX87-NEXT:    movl %edx, {{[-0-9]+}}(%e{{[sb]}}p) # 4-byte Spill
@@ -2298,7 +2298,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 116(%ebp)
 ; X86-NOX87-NEXT:    pushl 112(%ebp)
 ; X86-NOX87-NEXT:    pushl 108(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %eax, %edi
 ; X86-NOX87-NEXT:    movl %edx, %ebx
@@ -2306,7 +2306,7 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 132(%ebp)
 ; X86-NOX87-NEXT:    pushl 128(%ebp)
 ; X86-NOX87-NEXT:    pushl 124(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %edx, 60(%esi)
 ; X86-NOX87-NEXT:    movl %eax, 56(%esi)
@@ -2355,41 +2355,41 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; SSE-NEXT:    movaps %xmm2, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps %xmm1, %xmm0
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    punpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Folded Reload
 ; SSE-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; SSE-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps (%rsp), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    movdqa %xmm0, (%rsp) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    punpcklqdq (%rsp), %xmm0 # 16-byte Folded Reload
 ; SSE-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; SSE-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    punpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Folded Reload
 ; SSE-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; SSE-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm0
 ; SSE-NEXT:    movdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; SSE-NEXT:    movaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; SSE-NEXT:    callq llrintl@PLT
+; SSE-NEXT:    callq llrintf128@PLT
 ; SSE-NEXT:    movq %rax, %xmm3
 ; SSE-NEXT:    punpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm3 # 16-byte Folded Reload
 ; SSE-NEXT:    # xmm3 = xmm3[0],mem[0]
@@ -2410,21 +2410,21 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; AVX1-NEXT:    vmovaps %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps %xmm3, %xmm0
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps (%rsp), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX1-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX1-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX1-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -2432,21 +2432,21 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; AVX1-NEXT:    vmovups %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
 ; AVX1-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; AVX1-NEXT:    vzeroupper
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX1-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX1-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX1-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX1-NEXT:    callq llrintl@PLT
+; AVX1-NEXT:    callq llrintf128@PLT
 ; AVX1-NEXT:    vmovq %rax, %xmm0
 ; AVX1-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX1-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -2466,21 +2466,21 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; AVX512-NEXT:    vmovaps %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps %xmm7, %xmm0
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps (%rsp), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX512-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -2488,21 +2488,21 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; AVX512-NEXT:    vmovdqu %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
 ; AVX512-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; AVX512-NEXT:    vzeroupper
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX512-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512-NEXT:    callq llrintl@PLT
+; AVX512-NEXT:    callq llrintf128@PLT
 ; AVX512-NEXT:    vmovq %rax, %xmm0
 ; AVX512-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -2522,21 +2522,21 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; AVX512DQ-NEXT:    vmovaps %xmm1, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps %xmm7, %xmm0
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps (%rsp), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512DQ-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, (%rsp) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512DQ-NEXT:    # xmm0 = xmm0[0],mem[0]
@@ -2544,21 +2544,21 @@ define <8 x i64> @llrint_v8i64_v8f128(<8 x fp128> %x) nounwind {
 ; AVX512DQ-NEXT:    vmovdqu %ymm0, {{[-0-9]+}}(%r{{[sb]}}p) # 32-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
 ; AVX512DQ-NEXT:    vzeroupper
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512DQ-NEXT:    # xmm0 = xmm0[0],mem[0]
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vmovdqa %xmm0, {{[-0-9]+}}(%r{{[sb]}}p) # 16-byte Spill
 ; AVX512DQ-NEXT:    vmovaps {{[-0-9]+}}(%r{{[sb]}}p), %xmm0 # 16-byte Reload
-; AVX512DQ-NEXT:    callq llrintl@PLT
+; AVX512DQ-NEXT:    callq llrintf128@PLT
 ; AVX512DQ-NEXT:    vmovq %rax, %xmm0
 ; AVX512DQ-NEXT:    vpunpcklqdq {{[-0-9]+}}(%r{{[sb]}}p), %xmm0, %xmm0 # 16-byte Folded Reload
 ; AVX512DQ-NEXT:    # xmm0 = xmm0[0],mem[0]

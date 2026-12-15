@@ -72,7 +72,7 @@ define i64 @testmsxq_builtin(fp128 %x) {
 ; CHECK:       @ %bb.0: @ %entry
 ; CHECK-NEXT:    .save {r11, lr}
 ; CHECK-NEXT:    push {r11, lr}
-; CHECK-NEXT:    bl llroundl
+; CHECK-NEXT:    bl llroundf128
 ; CHECK-NEXT:    pop {r11, pc}
 entry:
   %0 = tail call i64 @llvm.llround.i64.f128(fp128 %x)

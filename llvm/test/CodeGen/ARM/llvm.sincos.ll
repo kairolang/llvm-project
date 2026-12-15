@@ -896,7 +896,7 @@ define { fp128, fp128 } @test_sincos_f128(fp128 %a) {
 ; GNU-NEXT:    mov r0, r1
 ; GNU-NEXT:    mov r1, r2
 ; GNU-NEXT:    mov r2, r12
-; GNU-NEXT:    bl sincosl
+; GNU-NEXT:    bl sincosf128
 ; GNU-NEXT:    ldrd r2, r3, [sp, #16]
 ; GNU-NEXT:    ldrd r12, r1, [sp, #8]
 ; GNU-NEXT:    str r3, [r4, #28]
@@ -924,7 +924,7 @@ define { fp128, fp128 } @test_sincos_f128(fp128 %a) {
 ; GNUEABI-NEXT:    mov r0, r1
 ; GNUEABI-NEXT:    mov r1, r2
 ; GNUEABI-NEXT:    mov r2, r12
-; GNUEABI-NEXT:    bl sincosl
+; GNUEABI-NEXT:    bl sincosf128
 ; GNUEABI-NEXT:    add r3, sp, #12
 ; GNUEABI-NEXT:    ldr r12, [sp, #8]
 ; GNUEABI-NEXT:    ldm r3, {r1, r2, r3}
@@ -954,14 +954,14 @@ define { fp128, fp128 } @test_sincos_f128(fp128 %a) {
 ; IOS-NEXT:    mov r1, r2
 ; IOS-NEXT:    mov r2, r3
 ; IOS-NEXT:    mov r3, r8
-; IOS-NEXT:    bl _cosl
+; IOS-NEXT:    bl _cosf128
 ; IOS-NEXT:    add r9, r4, #16
 ; IOS-NEXT:    stm r9, {r0, r1, r2, r3}
 ; IOS-NEXT:    mov r0, r7
 ; IOS-NEXT:    mov r1, r6
 ; IOS-NEXT:    mov r2, r5
 ; IOS-NEXT:    mov r3, r8
-; IOS-NEXT:    bl _sinl
+; IOS-NEXT:    bl _sinf128
 ; IOS-NEXT:    stm r4, {r0, r1, r2, r3}
 ; IOS-NEXT:    pop {r4, r5, r6, r7, r8, pc}
 ;
@@ -987,14 +987,14 @@ define { fp128, fp128 } @test_sincos_f128(fp128 %a) {
 ; WATCHABI-NEXT:    mov r1, r2
 ; WATCHABI-NEXT:    mov r2, r3
 ; WATCHABI-NEXT:    mov r3, r8
-; WATCHABI-NEXT:    bl _cosl
+; WATCHABI-NEXT:    bl _cosf128
 ; WATCHABI-NEXT:    add.w r9, r4, #16
 ; WATCHABI-NEXT:    stm.w r9, {r0, r1, r2, r3}
 ; WATCHABI-NEXT:    mov r0, r7
 ; WATCHABI-NEXT:    mov r1, r6
 ; WATCHABI-NEXT:    mov r2, r5
 ; WATCHABI-NEXT:    mov r3, r8
-; WATCHABI-NEXT:    bl _sinl
+; WATCHABI-NEXT:    bl _sinf128
 ; WATCHABI-NEXT:    stm r4!, {r0, r1, r2, r3}
 ; WATCHABI-NEXT:    add sp, #8
 ; WATCHABI-NEXT:    pop.w {r4, r5, r6, r7, r8, pc}

@@ -205,7 +205,7 @@ define i64 @test_lrint_i64_f128(fp128 %x) nounwind {
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
 ; X86-NEXT:    pushl 8(%ebp)
-; X86-NEXT:    calll lrintl
+; X86-NEXT:    calll lrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
@@ -221,7 +221,7 @@ define i64 @test_lrint_i64_f128(fp128 %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 16(%ebp)
 ; X86-NOX87-NEXT:    pushl 12(%ebp)
 ; X86-NOX87-NEXT:    pushl 8(%ebp)
-; X86-NOX87-NEXT:    calll lrintl
+; X86-NOX87-NEXT:    calll lrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %ebp, %esp
 ; X86-NOX87-NEXT:    popl %ebp
@@ -229,7 +229,7 @@ define i64 @test_lrint_i64_f128(fp128 %x) nounwind {
 ;
 ; CHECK-LABEL: test_lrint_i64_f128:
 ; CHECK:       # %bb.0:
-; CHECK-NEXT:    jmp lrintl@PLT # TAILCALL
+; CHECK-NEXT:    jmp lrintf128@PLT # TAILCALL
   %conv = tail call i64 @llvm.lrint.i64.f128(fp128 %x)
   ret i64 %conv
 }
@@ -398,7 +398,7 @@ define i64 @test_lrint_i64_f128_strict(fp128 %x) nounwind {
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
 ; X86-NEXT:    pushl 8(%ebp)
-; X86-NEXT:    calll lrintl
+; X86-NEXT:    calll lrintf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
@@ -414,7 +414,7 @@ define i64 @test_lrint_i64_f128_strict(fp128 %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 16(%ebp)
 ; X86-NOX87-NEXT:    pushl 12(%ebp)
 ; X86-NOX87-NEXT:    pushl 8(%ebp)
-; X86-NOX87-NEXT:    calll lrintl
+; X86-NOX87-NEXT:    calll lrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %ebp, %esp
 ; X86-NOX87-NEXT:    popl %ebp
@@ -423,7 +423,7 @@ define i64 @test_lrint_i64_f128_strict(fp128 %x) nounwind {
 ; CHECK-LABEL: test_lrint_i64_f128_strict:
 ; CHECK:       # %bb.0:
 ; CHECK-NEXT:    pushq %rax
-; CHECK-NEXT:    callq lrintl@PLT
+; CHECK-NEXT:    callq lrintf128@PLT
 ; CHECK-NEXT:    popq %rcx
 ; CHECK-NEXT:    retq
   %conv = tail call i64 @llvm.experimental.constrained.lrint.i64.f128(fp128 %x, metadata!"round.dynamic", metadata!"fpexcept.strict")

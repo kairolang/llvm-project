@@ -3295,14 +3295,14 @@ define <1 x iXLen> @lrint_v1fp128(<1 x fp128> %x) {
 ; LE-I32:       @ %bb.0:
 ; LE-I32-NEXT:    .save {r11, lr}
 ; LE-I32-NEXT:    push {r11, lr}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    pop {r11, pc}
 ;
 ; LE-I64-LABEL: lrint_v1fp128:
 ; LE-I64:       @ %bb.0:
 ; LE-I64-NEXT:    .save {r11, lr}
 ; LE-I64-NEXT:    push {r11, lr}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    vmov.32 d0[0], r0
 ; LE-I64-NEXT:    vmov.32 d0[1], r1
 ; LE-I64-NEXT:    pop {r11, pc}
@@ -3311,14 +3311,14 @@ define <1 x iXLen> @lrint_v1fp128(<1 x fp128> %x) {
 ; BE-I32:       @ %bb.0:
 ; BE-I32-NEXT:    .save {r11, lr}
 ; BE-I32-NEXT:    push {r11, lr}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    pop {r11, pc}
 ;
 ; BE-I64-LABEL: lrint_v1fp128:
 ; BE-I64:       @ %bb.0:
 ; BE-I64-NEXT:    .save {r11, lr}
 ; BE-I64-NEXT:    push {r11, lr}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    vmov.32 d16[0], r0
 ; BE-I64-NEXT:    vmov.32 d16[1], r1
 ; BE-I64-NEXT:    vrev64.32 d0, d16
@@ -3338,13 +3338,13 @@ define <2 x iXLen> @lrint_v2fp128(<2 x fp128> %x) {
 ; LE-I32-NEXT:    mov r6, r1
 ; LE-I32-NEXT:    mov r7, r0
 ; LE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    mov r4, r0
 ; LE-I32-NEXT:    mov r0, r7
 ; LE-I32-NEXT:    mov r1, r6
 ; LE-I32-NEXT:    mov r2, r5
 ; LE-I32-NEXT:    mov r3, r8
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    vmov.32 d0[0], r0
 ; LE-I32-NEXT:    vmov.32 d0[1], r4
 ; LE-I32-NEXT:    pop {r4, r5, r6, r7, r8, pc}
@@ -3355,14 +3355,14 @@ define <2 x iXLen> @lrint_v2fp128(<2 x fp128> %x) {
 ; LE-I64-NEXT:    push {r4, lr}
 ; LE-I64-NEXT:    .vsave {d8, d9}
 ; LE-I64-NEXT:    vpush {d8, d9}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    ldr r12, [sp, #24]
 ; LE-I64-NEXT:    add r3, sp, #28
 ; LE-I64-NEXT:    mov r4, r1
 ; LE-I64-NEXT:    vmov.32 d8[0], r0
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
 ; LE-I64-NEXT:    mov r0, r12
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    vmov.32 d9[0], r0
 ; LE-I64-NEXT:    vmov.32 d8[1], r4
 ; LE-I64-NEXT:    vmov.32 d9[1], r1
@@ -3380,13 +3380,13 @@ define <2 x iXLen> @lrint_v2fp128(<2 x fp128> %x) {
 ; BE-I32-NEXT:    mov r6, r1
 ; BE-I32-NEXT:    mov r7, r0
 ; BE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    mov r4, r0
 ; BE-I32-NEXT:    mov r0, r7
 ; BE-I32-NEXT:    mov r1, r6
 ; BE-I32-NEXT:    mov r2, r5
 ; BE-I32-NEXT:    mov r3, r8
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    vmov.32 d16[0], r0
 ; BE-I32-NEXT:    vmov.32 d16[1], r4
 ; BE-I32-NEXT:    vrev64.32 d0, d16
@@ -3398,14 +3398,14 @@ define <2 x iXLen> @lrint_v2fp128(<2 x fp128> %x) {
 ; BE-I64-NEXT:    push {r4, lr}
 ; BE-I64-NEXT:    .vsave {d8}
 ; BE-I64-NEXT:    vpush {d8}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    ldr r12, [sp, #16]
 ; BE-I64-NEXT:    add r3, sp, #20
 ; BE-I64-NEXT:    mov r4, r1
 ; BE-I64-NEXT:    vmov.32 d8[0], r0
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
 ; BE-I64-NEXT:    mov r0, r12
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    vmov.32 d16[0], r0
 ; BE-I64-NEXT:    vmov.32 d8[1], r4
 ; BE-I64-NEXT:    vmov.32 d16[1], r1
@@ -3430,26 +3430,26 @@ define <4 x iXLen> @lrint_v4fp128(<4 x fp128> %x) {
 ; LE-I32-NEXT:    mov r6, r1
 ; LE-I32-NEXT:    mov r7, r0
 ; LE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #44
 ; LE-I32-NEXT:    ldr r12, [sp, #40]
 ; LE-I32-NEXT:    vmov.32 d9[0], r0
 ; LE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; LE-I32-NEXT:    mov r0, r12
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    mov r4, r0
 ; LE-I32-NEXT:    mov r0, r7
 ; LE-I32-NEXT:    mov r1, r6
 ; LE-I32-NEXT:    mov r2, r5
 ; LE-I32-NEXT:    mov r3, r8
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #76
 ; LE-I32-NEXT:    ldr r7, [sp, #72]
 ; LE-I32-NEXT:    vmov.32 d8[0], r0
 ; LE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; LE-I32-NEXT:    mov r0, r7
 ; LE-I32-NEXT:    vmov.32 d8[1], r4
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    vmov.32 d9[1], r0
 ; LE-I32-NEXT:    vorr q0, q4, q4
 ; LE-I32-NEXT:    vpop {d8, d9}
@@ -3467,14 +3467,14 @@ define <4 x iXLen> @lrint_v4fp128(<4 x fp128> %x) {
 ; LE-I64-NEXT:    mov r7, r1
 ; LE-I64-NEXT:    mov r4, r0
 ; LE-I64-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    ldr r5, [sp, #64]
 ; LE-I64-NEXT:    add r3, sp, #68
 ; LE-I64-NEXT:    mov r8, r1
 ; LE-I64-NEXT:    vmov.32 d8[0], r0
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
 ; LE-I64-NEXT:    mov r0, r5
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    mov r5, r1
 ; LE-I64-NEXT:    vmov.32 d11[0], r0
 ; LE-I64-NEXT:    mov r0, r4
@@ -3482,13 +3482,13 @@ define <4 x iXLen> @lrint_v4fp128(<4 x fp128> %x) {
 ; LE-I64-NEXT:    mov r2, r6
 ; LE-I64-NEXT:    mov r3, r9
 ; LE-I64-NEXT:    ldr r10, [sp, #96]
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #100
 ; LE-I64-NEXT:    mov r4, r1
 ; LE-I64-NEXT:    vmov.32 d10[0], r0
 ; LE-I64-NEXT:    mov r0, r10
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    vmov.32 d9[0], r0
 ; LE-I64-NEXT:    vmov.32 d10[1], r4
 ; LE-I64-NEXT:    vmov.32 d8[1], r8
@@ -3511,26 +3511,26 @@ define <4 x iXLen> @lrint_v4fp128(<4 x fp128> %x) {
 ; BE-I32-NEXT:    mov r6, r1
 ; BE-I32-NEXT:    mov r7, r0
 ; BE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #44
 ; BE-I32-NEXT:    ldr r12, [sp, #40]
 ; BE-I32-NEXT:    vmov.32 d9[0], r0
 ; BE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; BE-I32-NEXT:    mov r0, r12
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    mov r4, r0
 ; BE-I32-NEXT:    mov r0, r7
 ; BE-I32-NEXT:    mov r1, r6
 ; BE-I32-NEXT:    mov r2, r5
 ; BE-I32-NEXT:    mov r3, r8
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #76
 ; BE-I32-NEXT:    ldr r7, [sp, #72]
 ; BE-I32-NEXT:    vmov.32 d8[0], r0
 ; BE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; BE-I32-NEXT:    mov r0, r7
 ; BE-I32-NEXT:    vmov.32 d8[1], r4
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    vmov.32 d9[1], r0
 ; BE-I32-NEXT:    vrev64.32 q0, q4
 ; BE-I32-NEXT:    vpop {d8, d9}
@@ -3548,14 +3548,14 @@ define <4 x iXLen> @lrint_v4fp128(<4 x fp128> %x) {
 ; BE-I64-NEXT:    mov r7, r1
 ; BE-I64-NEXT:    mov r4, r0
 ; BE-I64-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    ldr r5, [sp, #56]
 ; BE-I64-NEXT:    add r3, sp, #60
 ; BE-I64-NEXT:    mov r8, r1
 ; BE-I64-NEXT:    vmov.32 d8[0], r0
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
 ; BE-I64-NEXT:    mov r0, r5
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    mov r5, r1
 ; BE-I64-NEXT:    vmov.32 d9[0], r0
 ; BE-I64-NEXT:    mov r0, r4
@@ -3563,13 +3563,13 @@ define <4 x iXLen> @lrint_v4fp128(<4 x fp128> %x) {
 ; BE-I64-NEXT:    mov r2, r6
 ; BE-I64-NEXT:    mov r3, r9
 ; BE-I64-NEXT:    ldr r10, [sp, #88]
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #92
 ; BE-I64-NEXT:    mov r4, r1
 ; BE-I64-NEXT:    vmov.32 d10[0], r0
 ; BE-I64-NEXT:    mov r0, r10
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    vmov.32 d16[0], r0
 ; BE-I64-NEXT:    vmov.32 d10[1], r4
 ; BE-I64-NEXT:    vmov.32 d8[1], r8
@@ -3598,13 +3598,13 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; LE-I32-NEXT:    mov r7, r1
 ; LE-I32-NEXT:    mov r4, r0
 ; LE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #84
 ; LE-I32-NEXT:    ldr r12, [sp, #80]
 ; LE-I32-NEXT:    vmov.32 d9[0], r0
 ; LE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; LE-I32-NEXT:    mov r0, r12
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    vmov.32 d11[0], r0
 ; LE-I32-NEXT:    mov r0, r4
 ; LE-I32-NEXT:    mov r1, r7
@@ -3612,7 +3612,7 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; LE-I32-NEXT:    mov r3, r5
 ; LE-I32-NEXT:    ldr r8, [sp, #128]
 ; LE-I32-NEXT:    ldr r9, [sp, #96]
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r4, [sp, #64]
 ; LE-I32-NEXT:    vmov.32 d10[0], r0
 ; LE-I32-NEXT:    ldr r1, [sp, #68]
@@ -3623,30 +3623,30 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; LE-I32-NEXT:    ldr r6, [sp, #104]
 ; LE-I32-NEXT:    ldr r10, [sp, #132]
 ; LE-I32-NEXT:    ldr r7, [sp, #136]
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r3, [sp, #108]
 ; LE-I32-NEXT:    vmov.32 d10[1], r0
 ; LE-I32-NEXT:    mov r0, r9
 ; LE-I32-NEXT:    mov r1, r5
 ; LE-I32-NEXT:    mov r2, r6
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r3, [sp, #140]
 ; LE-I32-NEXT:    vmov.32 d11[1], r0
 ; LE-I32-NEXT:    mov r0, r8
 ; LE-I32-NEXT:    mov r1, r10
 ; LE-I32-NEXT:    mov r2, r7
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #112
 ; LE-I32-NEXT:    mov r4, r0
 ; LE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #164
 ; LE-I32-NEXT:    ldr r7, [sp, #160]
 ; LE-I32-NEXT:    vmov.32 d8[0], r0
 ; LE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; LE-I32-NEXT:    mov r0, r7
 ; LE-I32-NEXT:    vmov.32 d8[1], r4
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    vmov.32 d9[1], r0
 ; LE-I32-NEXT:    vorr q0, q5, q5
 ; LE-I32-NEXT:    vorr q1, q4, q4
@@ -3668,7 +3668,7 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; LE-I64-NEXT:    mov r7, r1
 ; LE-I64-NEXT:    mov r5, r0
 ; LE-I64-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    ldr r4, [sp, #184]
 ; LE-I64-NEXT:    add r3, sp, #188
 ; LE-I64-NEXT:    str r1, [sp, #12] @ 4-byte Spill
@@ -3679,44 +3679,44 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; LE-I64-NEXT:    ldr r8, [sp, #152]
 ; LE-I64-NEXT:    ldr r10, [sp, #136]
 ; LE-I64-NEXT:    ldr r9, [sp, #120]
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #172
 ; LE-I64-NEXT:    mov r11, r1
 ; LE-I64-NEXT:    vmov.32 d11[0], r0
 ; LE-I64-NEXT:    mov r0, r6
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #156
 ; LE-I64-NEXT:    mov r6, r1
 ; LE-I64-NEXT:    vmov.32 d10[0], r0
 ; LE-I64-NEXT:    mov r0, r8
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #140
 ; LE-I64-NEXT:    mov r4, r1
 ; LE-I64-NEXT:    vmov.32 d13[0], r0
 ; LE-I64-NEXT:    mov r0, r10
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #124
 ; LE-I64-NEXT:    mov r8, r1
 ; LE-I64-NEXT:    vmov.32 d12[0], r0
 ; LE-I64-NEXT:    mov r0, r9
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    mov r9, r1
 ; LE-I64-NEXT:    vmov.32 d15[0], r0
 ; LE-I64-NEXT:    mov r0, r5
 ; LE-I64-NEXT:    mov r1, r7
 ; LE-I64-NEXT:    ldmib sp, {r2, r3} @ 8-byte Folded Reload
 ; LE-I64-NEXT:    ldr r10, [sp, #216]
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #220
 ; LE-I64-NEXT:    mov r5, r1
 ; LE-I64-NEXT:    vmov.32 d14[0], r0
 ; LE-I64-NEXT:    mov r0, r10
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    vmov.32 d9[0], r0
 ; LE-I64-NEXT:    ldr r0, [sp, #12] @ 4-byte Reload
 ; LE-I64-NEXT:    vmov.32 d14[1], r5
@@ -3748,7 +3748,7 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; BE-I32-NEXT:    mov r4, r1
 ; BE-I32-NEXT:    mov r5, r0
 ; BE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    vmov.32 d9[0], r0
 ; BE-I32-NEXT:    mov r0, r5
 ; BE-I32-NEXT:    mov r1, r4
@@ -3757,12 +3757,12 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; BE-I32-NEXT:    ldr r8, [sp, #96]
 ; BE-I32-NEXT:    ldr r9, [sp, #64]
 ; BE-I32-NEXT:    ldr r10, [sp, #112]
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #116
 ; BE-I32-NEXT:    vmov.32 d10[0], r0
 ; BE-I32-NEXT:    mov r0, r10
 ; BE-I32-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r6, [sp, #128]
 ; BE-I32-NEXT:    vmov.32 d8[0], r0
 ; BE-I32-NEXT:    ldr r1, [sp, #132]
@@ -3773,30 +3773,30 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; BE-I32-NEXT:    ldr r5, [sp, #72]
 ; BE-I32-NEXT:    ldr r10, [sp, #100]
 ; BE-I32-NEXT:    ldr r7, [sp, #104]
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r3, [sp, #76]
 ; BE-I32-NEXT:    vmov.32 d8[1], r0
 ; BE-I32-NEXT:    mov r0, r9
 ; BE-I32-NEXT:    mov r1, r4
 ; BE-I32-NEXT:    mov r2, r5
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r3, [sp, #108]
 ; BE-I32-NEXT:    vmov.32 d10[1], r0
 ; BE-I32-NEXT:    mov r0, r8
 ; BE-I32-NEXT:    mov r1, r10
 ; BE-I32-NEXT:    mov r2, r7
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #80
 ; BE-I32-NEXT:    mov r4, r0
 ; BE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #164
 ; BE-I32-NEXT:    ldr r7, [sp, #160]
 ; BE-I32-NEXT:    vmov.32 d11[0], r0
 ; BE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; BE-I32-NEXT:    mov r0, r7
 ; BE-I32-NEXT:    vmov.32 d11[1], r4
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    vmov.32 d9[1], r0
 ; BE-I32-NEXT:    vrev64.32 q0, q5
 ; BE-I32-NEXT:    vrev64.32 q1, q4
@@ -3818,7 +3818,7 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; BE-I64-NEXT:    mov r7, r1
 ; BE-I64-NEXT:    mov r5, r0
 ; BE-I64-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    ldr r4, [sp, #176]
 ; BE-I64-NEXT:    add r3, sp, #180
 ; BE-I64-NEXT:    str r1, [sp, #12] @ 4-byte Spill
@@ -3829,44 +3829,44 @@ define <8 x iXLen> @lrint_v8fp128(<8 x fp128> %x) {
 ; BE-I64-NEXT:    ldr r8, [sp, #144]
 ; BE-I64-NEXT:    ldr r10, [sp, #128]
 ; BE-I64-NEXT:    ldr r9, [sp, #112]
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #164
 ; BE-I64-NEXT:    mov r11, r1
 ; BE-I64-NEXT:    vmov.32 d9[0], r0
 ; BE-I64-NEXT:    mov r0, r6
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #148
 ; BE-I64-NEXT:    mov r6, r1
 ; BE-I64-NEXT:    vmov.32 d10[0], r0
 ; BE-I64-NEXT:    mov r0, r8
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #132
 ; BE-I64-NEXT:    mov r4, r1
 ; BE-I64-NEXT:    vmov.32 d11[0], r0
 ; BE-I64-NEXT:    mov r0, r10
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #116
 ; BE-I64-NEXT:    mov r8, r1
 ; BE-I64-NEXT:    vmov.32 d12[0], r0
 ; BE-I64-NEXT:    mov r0, r9
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    mov r9, r1
 ; BE-I64-NEXT:    vmov.32 d13[0], r0
 ; BE-I64-NEXT:    mov r0, r5
 ; BE-I64-NEXT:    mov r1, r7
 ; BE-I64-NEXT:    ldmib sp, {r2, r3} @ 8-byte Folded Reload
 ; BE-I64-NEXT:    ldr r10, [sp, #208]
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #212
 ; BE-I64-NEXT:    mov r5, r1
 ; BE-I64-NEXT:    vmov.32 d14[0], r0
 ; BE-I64-NEXT:    mov r0, r10
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    vmov.32 d16[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #12] @ 4-byte Reload
 ; BE-I64-NEXT:    vmov.32 d14[1], r5
@@ -3908,7 +3908,7 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I32-NEXT:    mov r4, r1
 ; LE-I32-NEXT:    mov r5, r0
 ; LE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r6, [sp, #248]
 ; LE-I32-NEXT:    vmov.32 d9[0], r0
 ; LE-I32-NEXT:    ldr r1, [sp, #252]
@@ -3918,24 +3918,24 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I32-NEXT:    ldr r11, [sp, #184]
 ; LE-I32-NEXT:    ldr r10, [sp, #152]
 ; LE-I32-NEXT:    ldr r9, [sp, #200]
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #188
 ; LE-I32-NEXT:    vmov.32 d11[0], r0
 ; LE-I32-NEXT:    mov r0, r11
 ; LE-I32-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #156
 ; LE-I32-NEXT:    vmov.32 d13[0], r0
 ; LE-I32-NEXT:    mov r0, r10
 ; LE-I32-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    vmov.32 d12[0], r0
 ; LE-I32-NEXT:    mov r0, r5
 ; LE-I32-NEXT:    mov r1, r4
 ; LE-I32-NEXT:    mov r2, r7
 ; LE-I32-NEXT:    mov r3, r8
 ; LE-I32-NEXT:    ldr r10, [sp, #136]
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r7, [sp, #104]
 ; LE-I32-NEXT:    vmov.32 d14[0], r0
 ; LE-I32-NEXT:    ldr r1, [sp, #108]
@@ -3945,17 +3945,17 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I32-NEXT:    ldr r4, [sp, #140]
 ; LE-I32-NEXT:    ldr r5, [sp, #144]
 ; LE-I32-NEXT:    ldr r8, [sp, #296]
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r3, [sp, #148]
 ; LE-I32-NEXT:    vmov.32 d14[1], r0
 ; LE-I32-NEXT:    mov r0, r10
 ; LE-I32-NEXT:    mov r1, r4
 ; LE-I32-NEXT:    mov r2, r5
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #120
 ; LE-I32-NEXT:    mov r4, r0
 ; LE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r6, [sp, #168]
 ; LE-I32-NEXT:    vmov.32 d15[0], r0
 ; LE-I32-NEXT:    ldr r1, [sp, #172]
@@ -3965,17 +3965,17 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I32-NEXT:    ldr r5, [sp, #204]
 ; LE-I32-NEXT:    vmov.32 d15[1], r4
 ; LE-I32-NEXT:    ldr r7, [sp, #208]
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r3, [sp, #212]
 ; LE-I32-NEXT:    vmov.32 d12[1], r0
 ; LE-I32-NEXT:    mov r0, r9
 ; LE-I32-NEXT:    mov r1, r5
 ; LE-I32-NEXT:    mov r2, r7
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #216
 ; LE-I32-NEXT:    mov r5, r0
 ; LE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r4, [sp, #232]
 ; LE-I32-NEXT:    vmov.32 d10[0], r0
 ; LE-I32-NEXT:    ldr r1, [sp, #236]
@@ -3987,30 +3987,30 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I32-NEXT:    ldr r7, [sp, #272]
 ; LE-I32-NEXT:    ldr r9, [sp, #300]
 ; LE-I32-NEXT:    ldr r5, [sp, #304]
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    vmov.32 d10[1], r0
 ; LE-I32-NEXT:    ldr r3, [sp, #276]
 ; LE-I32-NEXT:    ldr r0, [sp, #264]
 ; LE-I32-NEXT:    mov r1, r6
 ; LE-I32-NEXT:    mov r2, r7
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    ldr r3, [sp, #308]
 ; LE-I32-NEXT:    vmov.32 d11[1], r0
 ; LE-I32-NEXT:    mov r0, r8
 ; LE-I32-NEXT:    mov r1, r9
 ; LE-I32-NEXT:    mov r2, r5
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #280
 ; LE-I32-NEXT:    mov r4, r0
 ; LE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    add r3, sp, #332
 ; LE-I32-NEXT:    ldr r7, [sp, #328]
 ; LE-I32-NEXT:    vmov.32 d8[0], r0
 ; LE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; LE-I32-NEXT:    mov r0, r7
 ; LE-I32-NEXT:    vmov.32 d8[1], r4
-; LE-I32-NEXT:    bl lrintl
+; LE-I32-NEXT:    bl lrintf128
 ; LE-I32-NEXT:    vmov.32 d9[1], r0
 ; LE-I32-NEXT:    vorr q0, q7, q7
 ; LE-I32-NEXT:    vorr q1, q6, q6
@@ -4035,7 +4035,7 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I64-NEXT:    mov r7, r2
 ; LE-I64-NEXT:    mov r4, r0
 ; LE-I64-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r8, sp, #184
 ; LE-I64-NEXT:    mov r10, r1
 ; LE-I64-NEXT:    vmov.32 d8[0], r0
@@ -4044,25 +4044,25 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I64-NEXT:    mov r1, r6
 ; LE-I64-NEXT:    ldr r5, [sp, #256]
 ; LE-I64-NEXT:    ldr r9, [sp, #240]
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #260
 ; LE-I64-NEXT:    mov r7, r1
 ; LE-I64-NEXT:    vmov.32 d10[0], r0
 ; LE-I64-NEXT:    mov r0, r5
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #244
 ; LE-I64-NEXT:    mov r6, r1
 ; LE-I64-NEXT:    vmov.32 d13[0], r0
 ; LE-I64-NEXT:    mov r0, r9
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #196
 ; LE-I64-NEXT:    mov r5, r1
 ; LE-I64-NEXT:    vmov.32 d12[0], r0
 ; LE-I64-NEXT:    mov r0, r8
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    vmov.32 d11[0], r0
 ; LE-I64-NEXT:    mov r9, r1
 ; LE-I64-NEXT:    ldr r0, [sp, #304]
@@ -4075,12 +4075,12 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I64-NEXT:    vstmia lr, {d12, d13} @ 16-byte Spill
 ; LE-I64-NEXT:    vmov.32 d10[1], r7
 ; LE-I64-NEXT:    vmov.32 d8[1], r10
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #288
 ; LE-I64-NEXT:    mov r11, r0
 ; LE-I64-NEXT:    str r1, [sp, #60] @ 4-byte Spill
 ; LE-I64-NEXT:    ldm r3, {r0, r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    ldr r7, [sp, #272]
 ; LE-I64-NEXT:    add r3, sp, #276
 ; LE-I64-NEXT:    mov r5, r1
@@ -4088,13 +4088,13 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
 ; LE-I64-NEXT:    mov r0, r7
 ; LE-I64-NEXT:    ldr r6, [sp, #416]
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #420
 ; LE-I64-NEXT:    mov r7, r1
 ; LE-I64-NEXT:    vmov.32 d12[0], r0
 ; LE-I64-NEXT:    mov r0, r6
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add lr, sp, #40
 ; LE-I64-NEXT:    vmov.32 d12[1], r7
 ; LE-I64-NEXT:    ldr r7, [sp, #228]
@@ -4115,43 +4115,43 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; LE-I64-NEXT:    mov r1, r7
 ; LE-I64-NEXT:    vstmia lr, {d8, d9} @ 16-byte Spill
 ; LE-I64-NEXT:    vmov.32 d10[0], r11
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #212
 ; LE-I64-NEXT:    mov r9, r1
 ; LE-I64-NEXT:    vmov.32 d9[0], r0
 ; LE-I64-NEXT:    mov r0, r5
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #356
 ; LE-I64-NEXT:    mov r11, r1
 ; LE-I64-NEXT:    vmov.32 d8[0], r0
 ; LE-I64-NEXT:    mov r0, r10
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #340
 ; LE-I64-NEXT:    mov r10, r1
 ; LE-I64-NEXT:    vmov.32 d13[0], r0
 ; LE-I64-NEXT:    mov r0, r8
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #388
 ; LE-I64-NEXT:    vmov.32 d12[0], r0
 ; LE-I64-NEXT:    ldr r0, [sp, #384]
 ; LE-I64-NEXT:    mov r6, r1
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #372
 ; LE-I64-NEXT:    vmov.32 d15[0], r0
 ; LE-I64-NEXT:    ldr r0, [sp, #368]
 ; LE-I64-NEXT:    mov r7, r1
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    add r3, sp, #324
 ; LE-I64-NEXT:    vmov.32 d14[0], r0
 ; LE-I64-NEXT:    ldr r0, [sp, #320]
 ; LE-I64-NEXT:    mov r5, r1
 ; LE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; LE-I64-NEXT:    bl lrintl
+; LE-I64-NEXT:    bl lrintf128
 ; LE-I64-NEXT:    vmov.32 d11[0], r0
 ; LE-I64-NEXT:    ldr r0, [sp, #60] @ 4-byte Reload
 ; LE-I64-NEXT:    add lr, sp, #8
@@ -4200,13 +4200,13 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I32-NEXT:    mov r6, r1
 ; BE-I32-NEXT:    mov r7, r0
 ; BE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #292
 ; BE-I32-NEXT:    ldr r5, [sp, #288]
 ; BE-I32-NEXT:    vmov.32 d8[0], r0
 ; BE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; BE-I32-NEXT:    mov r0, r5
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r4, [sp, #304]
 ; BE-I32-NEXT:    vmov.32 d10[0], r0
 ; BE-I32-NEXT:    ldr r1, [sp, #308]
@@ -4217,29 +4217,29 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I32-NEXT:    ldr r9, [sp, #248]
 ; BE-I32-NEXT:    ldr r8, [sp, #196]
 ; BE-I32-NEXT:    ldr r10, [sp, #200]
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    vmov.32 d10[1], r0
 ; BE-I32-NEXT:    ldr r3, [sp, #252]
 ; BE-I32-NEXT:    ldr r0, [sp, #240]
 ; BE-I32-NEXT:    mov r1, r5
 ; BE-I32-NEXT:    mov r2, r9
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    vmov.32 d8[1], r0
 ; BE-I32-NEXT:    ldr r3, [sp, #204]
 ; BE-I32-NEXT:    ldr r0, [sp, #192]
 ; BE-I32-NEXT:    mov r1, r8
 ; BE-I32-NEXT:    mov r2, r10
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #256
 ; BE-I32-NEXT:    mov r4, r0
 ; BE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r3, [sp, #4] @ 4-byte Reload
 ; BE-I32-NEXT:    mov r5, r0
 ; BE-I32-NEXT:    mov r0, r7
 ; BE-I32-NEXT:    mov r1, r6
 ; BE-I32-NEXT:    mov r2, r11
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r6, [sp, #320]
 ; BE-I32-NEXT:    vmov.32 d12[0], r0
 ; BE-I32-NEXT:    ldr r1, [sp, #324]
@@ -4249,7 +4249,7 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I32-NEXT:    ldr r10, [sp, #176]
 ; BE-I32-NEXT:    ldr r9, [sp, #180]
 ; BE-I32-NEXT:    ldr r8, [sp, #112]
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r7, [sp, #272]
 ; BE-I32-NEXT:    vmov.32 d11[0], r0
 ; BE-I32-NEXT:    ldr r1, [sp, #276]
@@ -4259,17 +4259,17 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I32-NEXT:    mov r0, r7
 ; BE-I32-NEXT:    ldr r6, [sp, #184]
 ; BE-I32-NEXT:    ldr r11, [sp, #144]
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r3, [sp, #188]
 ; BE-I32-NEXT:    vmov.32 d9[1], r0
 ; BE-I32-NEXT:    mov r0, r10
 ; BE-I32-NEXT:    mov r1, r9
 ; BE-I32-NEXT:    mov r2, r6
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #160
 ; BE-I32-NEXT:    mov r6, r0
 ; BE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    vmov.32 d14[0], r0
 ; BE-I32-NEXT:    ldr r0, [sp, #208]
 ; BE-I32-NEXT:    ldr r1, [sp, #212]
@@ -4281,30 +4281,30 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I32-NEXT:    ldr r5, [sp, #120]
 ; BE-I32-NEXT:    ldr r4, [sp, #148]
 ; BE-I32-NEXT:    ldr r6, [sp, #152]
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r3, [sp, #124]
 ; BE-I32-NEXT:    vmov.32 d15[1], r0
 ; BE-I32-NEXT:    mov r0, r8
 ; BE-I32-NEXT:    mov r1, r7
 ; BE-I32-NEXT:    mov r2, r5
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    ldr r3, [sp, #156]
 ; BE-I32-NEXT:    vmov.32 d12[1], r0
 ; BE-I32-NEXT:    mov r0, r11
 ; BE-I32-NEXT:    mov r1, r4
 ; BE-I32-NEXT:    mov r2, r6
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #128
 ; BE-I32-NEXT:    mov r4, r0
 ; BE-I32-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    add r3, sp, #340
 ; BE-I32-NEXT:    ldr r7, [sp, #336]
 ; BE-I32-NEXT:    vmov.32 d13[0], r0
 ; BE-I32-NEXT:    ldm r3, {r1, r2, r3}
 ; BE-I32-NEXT:    mov r0, r7
 ; BE-I32-NEXT:    vmov.32 d13[1], r4
-; BE-I32-NEXT:    bl lrintl
+; BE-I32-NEXT:    bl lrintf128
 ; BE-I32-NEXT:    vmov.32 d11[1], r0
 ; BE-I32-NEXT:    vrev64.32 q0, q6
 ; BE-I32-NEXT:    vrev64.32 q1, q7
@@ -4330,7 +4330,7 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I64-NEXT:    mov r6, r2
 ; BE-I64-NEXT:    mov r4, r0
 ; BE-I64-NEXT:    ldm r3, {r0, r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    ldr r7, [sp, #376]
 ; BE-I64-NEXT:    add r3, sp, #380
 ; BE-I64-NEXT:    str r1, [sp] @ 4-byte Spill
@@ -4338,13 +4338,13 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
 ; BE-I64-NEXT:    mov r0, r7
 ; BE-I64-NEXT:    ldr r8, [sp, #168]
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #172
 ; BE-I64-NEXT:    mov r11, r1
 ; BE-I64-NEXT:    vmov.32 d9[0], r0
 ; BE-I64-NEXT:    mov r0, r8
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    ldr r2, [sp, #160]
 ; BE-I64-NEXT:    mov r8, r1
 ; BE-I64-NEXT:    ldr r3, [sp, #164]
@@ -4352,31 +4352,31 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I64-NEXT:    mov r0, r6
 ; BE-I64-NEXT:    mov r1, r5
 ; BE-I64-NEXT:    ldr r10, [sp, #264]
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #236
 ; BE-I64-NEXT:    vmov.32 d11[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #232]
 ; BE-I64-NEXT:    mov r9, r1
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #220
 ; BE-I64-NEXT:    vmov.32 d12[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #216]
 ; BE-I64-NEXT:    mov r6, r1
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #268
 ; BE-I64-NEXT:    mov r7, r1
 ; BE-I64-NEXT:    vmov.32 d13[0], r0
 ; BE-I64-NEXT:    mov r0, r10
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #252
 ; BE-I64-NEXT:    vmov.32 d14[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #248]
 ; BE-I64-NEXT:    mov r5, r1
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    ldr r2, [sp] @ 4-byte Reload
 ; BE-I64-NEXT:    vmov.32 d15[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #280]
@@ -4402,50 +4402,50 @@ define <16 x iXLen> @lrint_v16fp128(<16 x fp128> %x) {
 ; BE-I64-NEXT:    vstr d10, [sp, #16] @ 8-byte Spill
 ; BE-I64-NEXT:    vstr d9, [sp, #8] @ 8-byte Spill
 ; BE-I64-NEXT:    vstr d8, [sp] @ 8-byte Spill
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    ldr r2, [sp, #336]
 ; BE-I64-NEXT:    mov r10, r1
 ; BE-I64-NEXT:    ldr r3, [sp, #340]
 ; BE-I64-NEXT:    vmov.32 d8[0], r0
 ; BE-I64-NEXT:    mov r0, r7
 ; BE-I64-NEXT:    mov r1, r6
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #316
 ; BE-I64-NEXT:    mov r11, r1
 ; BE-I64-NEXT:    vmov.32 d9[0], r0
 ; BE-I64-NEXT:    mov r0, r8
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #204
 ; BE-I64-NEXT:    vmov.32 d10[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #200]
 ; BE-I64-NEXT:    mov r9, r1
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #188
 ; BE-I64-NEXT:    vmov.32 d11[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #184]
 ; BE-I64-NEXT:    mov r8, r1
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #364
 ; BE-I64-NEXT:    vmov.32 d12[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #360]
 ; BE-I64-NEXT:    mov r5, r1
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #348
 ; BE-I64-NEXT:    vmov.32 d13[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #344]
 ; BE-I64-NEXT:    mov r6, r1
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    add r3, sp, #300
 ; BE-I64-NEXT:    vmov.32 d14[0], r0
 ; BE-I64-NEXT:    ldr r0, [sp, #296]
 ; BE-I64-NEXT:    mov r7, r1
 ; BE-I64-NEXT:    ldm r3, {r1, r2, r3}
-; BE-I64-NEXT:    bl lrintl
+; BE-I64-NEXT:    bl lrintf128
 ; BE-I64-NEXT:    vldr d17, [sp, #48] @ 8-byte Reload
 ; BE-I64-NEXT:    vrev64.32 d18, d15
 ; BE-I64-NEXT:    vrev64.32 d19, d17

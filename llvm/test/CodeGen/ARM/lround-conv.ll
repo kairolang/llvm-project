@@ -61,7 +61,7 @@ define i32 @testmswq_builtin(fp128 %x) {
 ; CHECK:       @ %bb.0: @ %entry
 ; CHECK-NEXT:    .save {r11, lr}
 ; CHECK-NEXT:    push {r11, lr}
-; CHECK-NEXT:    bl lroundl
+; CHECK-NEXT:    bl lroundf128
 ; CHECK-NEXT:    pop {r11, pc}
 entry:
   %0 = tail call i32 @llvm.lround.i32.f128(fp128 %x)

@@ -196,7 +196,7 @@ define i64 @test_llround_f128(fp128 %x) nounwind {
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
 ; X86-NEXT:    pushl 8(%ebp)
-; X86-NEXT:    calll llroundl
+; X86-NEXT:    calll llroundf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
@@ -204,7 +204,7 @@ define i64 @test_llround_f128(fp128 %x) nounwind {
 ;
 ; X64-LABEL: test_llround_f128:
 ; X64:       # %bb.0:
-; X64-NEXT:    jmp llroundl@PLT # TAILCALL
+; X64-NEXT:    jmp llroundf128@PLT # TAILCALL
 ;
 ; GISEL-X86-LABEL: test_llround_f128:
 ; GISEL-X86:       # %bb.0:
@@ -424,7 +424,7 @@ define i64 @test_llround_i64_f128(fp128 %x) nounwind {
 ; X86-NEXT:    pushl 16(%ebp)
 ; X86-NEXT:    pushl 12(%ebp)
 ; X86-NEXT:    pushl 8(%ebp)
-; X86-NEXT:    calll llroundl
+; X86-NEXT:    calll llroundf128
 ; X86-NEXT:    addl $16, %esp
 ; X86-NEXT:    movl %ebp, %esp
 ; X86-NEXT:    popl %ebp
@@ -432,7 +432,7 @@ define i64 @test_llround_i64_f128(fp128 %x) nounwind {
 ;
 ; X64-LABEL: test_llround_i64_f128:
 ; X64:       # %bb.0:
-; X64-NEXT:    jmp llroundl@PLT # TAILCALL
+; X64-NEXT:    jmp llroundf128@PLT # TAILCALL
 ;
 ; GISEL-X86-LABEL: test_llround_i64_f128:
 ; GISEL-X86:       # %bb.0:

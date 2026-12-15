@@ -1857,6 +1857,17 @@ defvar LibmHasSinCosF80 = LibcallImpls<(add sincosl_f80), hasSinCos>;
 defvar LibmHasSinCosF128 = LibcallImpls<(add sincosl_f128), hasSinCos>;
 defvar LibmHasSinCosPPCF128 = LibcallImpls<(add sincosl_ppcf128), hasSinCos>;
 
+// The *f128 libm names, where long double is not binary128. They sort before
+// the *l names, so they win where both are available. sincosf128 only exists
+// where sincos does.
+def useF128LibmNames : RuntimeLibcallPredicate<"useF128LibmNames(TT)">;
+def useF128LibmNamesHasSinCos
+  : RuntimeLibcallPredicate<"useF128LibmNames(TT) && hasSinCos(TT)">;
+defvar F128LibmLibcalls = [
+  LibcallImpls<(sub LibmF128Libcalls, sincosf128), useF128LibmNames>,
+  LibcallImpls<(add sincosf128), useF128LibmNamesHasSinCos>
+];
+
 defvar LibmHasExp10F32 = LibcallImpls<(add exp10f), hasExp10>;
 defvar LibmHasExp10F64 = LibcallImpls<(add exp10), hasExp10>;
 defvar LibmHasExp10F80 = LibcallImpls<(add exp10l_f80), hasExp10>;
@@ -2015,6 +2026,7 @@ def AArch64SystemLibrary : SystemRuntimeLibrary<
        DarwinExp10, DarwinSinCosStret, DarwinMemsetPattern,
        MacOSUnlockedIO,
        LibmHasSinCosF32, LibmHasSinCosF64, LibmHasSinCosF128,
+       F128LibmLibcalls,
        DefaultLibmExp10,
        DefaultStackProtector,
        SecurityCheckCookieIfWinMSVC,
@@ -2510,6 +2522,7 @@ def ARMSystemLibrary
            AEABIDivRemCalls,
            DarwinSinCosStret, DarwinExp10, DarwinMemsetPattern,
            LibmHasSinCosF32, LibmHasSinCosF64, LibmHasSinCosF128,
+           F128LibmLibcalls,
            DefaultLibmExp10,
            LibcSafestackPointerAddress,
 
@@ -3213,10 +3226,10 @@ def darwinHas__bzero : RuntimeLibcallPredicate<"TT.isMacOSX() && !TT.isMacOSXVer
 
 // FIXME: This is has ldexpl/frexpl plus use f128 for long double.
 def hasExpFrexplLdexplF128
-  : RuntimeLibcallPredicate<[{(!TT.isOSWindows() || TT.isOSCygMing()) && !TT.isGNUEnvironment()}]>;
+  : RuntimeLibcallPredicate<[{(!TT.isOSWindows() || TT.isOSCygMing()) && !useF128LibmNames(TT)}]>;
 
-// Use the f128 variants of math functions on x86
-defvar X86_F128_Libcalls = LibcallImpls<(add LibmF128Libcalls, LibmF128FiniteLibcalls), isGNUEnvironment>;
+// glibc's __*f128_finite entry points
+defvar X86_F128_FiniteLibcalls = LibcallImpls<(add LibmF128FiniteLibcalls), isGNUEnvironment>;
 
 defvar SinCosF32F64Libcalls = LibcallImpls<(add sincosf, sincos), hasSinCos_f32_f64>;
 
@@ -3225,7 +3238,7 @@ defvar MemChkLibcalls = [__memcpy_chk, __memset_chk, __memmove_chk];
 defvar X86CommonLibcalls =
   (add (sub WinDefaultLibcallImpls, WindowsDivRemMulLibcallOverrides, MemChkLibcalls),
        DarwinSinCosStret, DarwinExp10, DarwinMemsetPattern, MacOSUnlockedIO,
-       X86_F128_Libcalls,
+       F128LibmLibcalls, X86_F128_FiniteLibcalls,
        LibmHasSinCosF80, // FIXME: Depends on long double
        SinCosF32F64Libcalls,
        LibcallImpls<(add __bzero), darwinHas__bzero>,

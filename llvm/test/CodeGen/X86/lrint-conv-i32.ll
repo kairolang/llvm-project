@@ -151,7 +151,7 @@ define i32 @test_lrint_i32_f128(fp128 %x) nounwind {
 ; X86-NOSSE-NEXT:    pushl 16(%ebp)
 ; X86-NOSSE-NEXT:    pushl 12(%ebp)
 ; X86-NOSSE-NEXT:    pushl 8(%ebp)
-; X86-NOSSE-NEXT:    calll lrintl
+; X86-NOSSE-NEXT:    calll lrintf128
 ; X86-NOSSE-NEXT:    addl $16, %esp
 ; X86-NOSSE-NEXT:    movl %ebp, %esp
 ; X86-NOSSE-NEXT:    popl %ebp
@@ -167,7 +167,7 @@ define i32 @test_lrint_i32_f128(fp128 %x) nounwind {
 ; X86-SSE2-NEXT:    pushl 16(%ebp)
 ; X86-SSE2-NEXT:    pushl 12(%ebp)
 ; X86-SSE2-NEXT:    pushl 8(%ebp)
-; X86-SSE2-NEXT:    calll lrintl
+; X86-SSE2-NEXT:    calll lrintf128
 ; X86-SSE2-NEXT:    addl $16, %esp
 ; X86-SSE2-NEXT:    movl %ebp, %esp
 ; X86-SSE2-NEXT:    popl %ebp
@@ -181,14 +181,14 @@ define i32 @test_lrint_i32_f128(fp128 %x) nounwind {
 ; X86-AVX-NEXT:    subl $32, %esp
 ; X86-AVX-NEXT:    vmovups 8(%ebp), %xmm0
 ; X86-AVX-NEXT:    vmovups %xmm0, (%esp)
-; X86-AVX-NEXT:    calll lrintl
+; X86-AVX-NEXT:    calll lrintf128
 ; X86-AVX-NEXT:    movl %ebp, %esp
 ; X86-AVX-NEXT:    popl %ebp
 ; X86-AVX-NEXT:    retl
 ;
 ; X64-LABEL: test_lrint_i32_f128:
 ; X64:       # %bb.0:
-; X64-NEXT:    jmp lrintl@PLT # TAILCALL
+; X64-NEXT:    jmp lrintf128@PLT # TAILCALL
   %conv = tail call i32 @llvm.lrint.i32.f128(fp128 %x)
   ret i32 %conv
 }
@@ -349,7 +349,7 @@ define i32 @test_lrint_i32_f128_strict(fp128 %x) nounwind strictfp {
 ; X86-NOSSE-NEXT:    pushl 16(%ebp)
 ; X86-NOSSE-NEXT:    pushl 12(%ebp)
 ; X86-NOSSE-NEXT:    pushl 8(%ebp)
-; X86-NOSSE-NEXT:    calll lrintl
+; X86-NOSSE-NEXT:    calll lrintf128
 ; X86-NOSSE-NEXT:    addl $16, %esp
 ; X86-NOSSE-NEXT:    movl %ebp, %esp
 ; X86-NOSSE-NEXT:    popl %ebp
@@ -365,7 +365,7 @@ define i32 @test_lrint_i32_f128_strict(fp128 %x) nounwind strictfp {
 ; X86-SSE2-NEXT:    pushl 16(%ebp)
 ; X86-SSE2-NEXT:    pushl 12(%ebp)
 ; X86-SSE2-NEXT:    pushl 8(%ebp)
-; X86-SSE2-NEXT:    calll lrintl
+; X86-SSE2-NEXT:    calll lrintf128
 ; X86-SSE2-NEXT:    addl $16, %esp
 ; X86-SSE2-NEXT:    movl %ebp, %esp
 ; X86-SSE2-NEXT:    popl %ebp
@@ -379,7 +379,7 @@ define i32 @test_lrint_i32_f128_strict(fp128 %x) nounwind strictfp {
 ; X86-AVX-NEXT:    subl $32, %esp
 ; X86-AVX-NEXT:    vmovups 8(%ebp), %xmm0
 ; X86-AVX-NEXT:    vmovups %xmm0, (%esp)
-; X86-AVX-NEXT:    calll lrintl
+; X86-AVX-NEXT:    calll lrintf128
 ; X86-AVX-NEXT:    movl %ebp, %esp
 ; X86-AVX-NEXT:    popl %ebp
 ; X86-AVX-NEXT:    retl
@@ -387,7 +387,7 @@ define i32 @test_lrint_i32_f128_strict(fp128 %x) nounwind strictfp {
 ; X64-LABEL: test_lrint_i32_f128_strict:
 ; X64:       # %bb.0:
 ; X64-NEXT:    pushq %rax
-; X64-NEXT:    callq lrintl@PLT
+; X64-NEXT:    callq lrintf128@PLT
 ; X64-NEXT:    popq %rcx
 ; X64-NEXT:    retq
   %conv = tail call i32 @llvm.experimental.constrained.lrint.i32.f128(fp128 %x, metadata!"round.dynamic", metadata!"fpexcept.strict")

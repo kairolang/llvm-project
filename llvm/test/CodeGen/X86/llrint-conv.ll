@@ -243,7 +243,7 @@ define i64 @test_llrint_i64_f128(fp128 %x) nounwind {
 ; X86-NOSSE-NEXT:    pushl 16(%ebp)
 ; X86-NOSSE-NEXT:    pushl 12(%ebp)
 ; X86-NOSSE-NEXT:    pushl 8(%ebp)
-; X86-NOSSE-NEXT:    calll llrintl
+; X86-NOSSE-NEXT:    calll llrintf128
 ; X86-NOSSE-NEXT:    addl $16, %esp
 ; X86-NOSSE-NEXT:    movl %ebp, %esp
 ; X86-NOSSE-NEXT:    popl %ebp
@@ -259,7 +259,7 @@ define i64 @test_llrint_i64_f128(fp128 %x) nounwind {
 ; X86-NOX87-NEXT:    pushl 16(%ebp)
 ; X86-NOX87-NEXT:    pushl 12(%ebp)
 ; X86-NOX87-NEXT:    pushl 8(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %ebp, %esp
 ; X86-NOX87-NEXT:    popl %ebp
@@ -275,7 +275,7 @@ define i64 @test_llrint_i64_f128(fp128 %x) nounwind {
 ; X86-SSE2-NEXT:    pushl 16(%ebp)
 ; X86-SSE2-NEXT:    pushl 12(%ebp)
 ; X86-SSE2-NEXT:    pushl 8(%ebp)
-; X86-SSE2-NEXT:    calll llrintl
+; X86-SSE2-NEXT:    calll llrintf128
 ; X86-SSE2-NEXT:    addl $16, %esp
 ; X86-SSE2-NEXT:    movl %ebp, %esp
 ; X86-SSE2-NEXT:    popl %ebp
@@ -289,14 +289,14 @@ define i64 @test_llrint_i64_f128(fp128 %x) nounwind {
 ; X86-AVX-NEXT:    subl $32, %esp
 ; X86-AVX-NEXT:    vmovups 8(%ebp), %xmm0
 ; X86-AVX-NEXT:    vmovups %xmm0, (%esp)
-; X86-AVX-NEXT:    calll llrintl
+; X86-AVX-NEXT:    calll llrintf128
 ; X86-AVX-NEXT:    movl %ebp, %esp
 ; X86-AVX-NEXT:    popl %ebp
 ; X86-AVX-NEXT:    retl
 ;
 ; X64-LABEL: test_llrint_i64_f128:
 ; X64:       # %bb.0: # %entry
-; X64-NEXT:    jmp llrintl@PLT # TAILCALL
+; X64-NEXT:    jmp llrintf128@PLT # TAILCALL
 entry:
   %0 = tail call i64 @llvm.llrint.i64.f128(fp128 %x)
   ret i64 %0
@@ -494,7 +494,7 @@ define i64 @test_llrint_i64_f128_strict(fp128 %x) nounwind strictfp {
 ; X86-NOSSE-NEXT:    pushl 16(%ebp)
 ; X86-NOSSE-NEXT:    pushl 12(%ebp)
 ; X86-NOSSE-NEXT:    pushl 8(%ebp)
-; X86-NOSSE-NEXT:    calll llrintl
+; X86-NOSSE-NEXT:    calll llrintf128
 ; X86-NOSSE-NEXT:    addl $16, %esp
 ; X86-NOSSE-NEXT:    movl %ebp, %esp
 ; X86-NOSSE-NEXT:    popl %ebp
@@ -510,7 +510,7 @@ define i64 @test_llrint_i64_f128_strict(fp128 %x) nounwind strictfp {
 ; X86-NOX87-NEXT:    pushl 16(%ebp)
 ; X86-NOX87-NEXT:    pushl 12(%ebp)
 ; X86-NOX87-NEXT:    pushl 8(%ebp)
-; X86-NOX87-NEXT:    calll llrintl
+; X86-NOX87-NEXT:    calll llrintf128
 ; X86-NOX87-NEXT:    addl $16, %esp
 ; X86-NOX87-NEXT:    movl %ebp, %esp
 ; X86-NOX87-NEXT:    popl %ebp
@@ -526,7 +526,7 @@ define i64 @test_llrint_i64_f128_strict(fp128 %x) nounwind strictfp {
 ; X86-SSE2-NEXT:    pushl 16(%ebp)
 ; X86-SSE2-NEXT:    pushl 12(%ebp)
 ; X86-SSE2-NEXT:    pushl 8(%ebp)
-; X86-SSE2-NEXT:    calll llrintl
+; X86-SSE2-NEXT:    calll llrintf128
 ; X86-SSE2-NEXT:    addl $16, %esp
 ; X86-SSE2-NEXT:    movl %ebp, %esp
 ; X86-SSE2-NEXT:    popl %ebp
@@ -540,7 +540,7 @@ define i64 @test_llrint_i64_f128_strict(fp128 %x) nounwind strictfp {
 ; X86-AVX-NEXT:    subl $32, %esp
 ; X86-AVX-NEXT:    vmovups 8(%ebp), %xmm0
 ; X86-AVX-NEXT:    vmovups %xmm0, (%esp)
-; X86-AVX-NEXT:    calll llrintl
+; X86-AVX-NEXT:    calll llrintf128
 ; X86-AVX-NEXT:    movl %ebp, %esp
 ; X86-AVX-NEXT:    popl %ebp
 ; X86-AVX-NEXT:    retl
@@ -548,7 +548,7 @@ define i64 @test_llrint_i64_f128_strict(fp128 %x) nounwind strictfp {
 ; X64-LABEL: test_llrint_i64_f128_strict:
 ; X64:       # %bb.0: # %entry
 ; X64-NEXT:    pushq %rax
-; X64-NEXT:    callq llrintl@PLT
+; X64-NEXT:    callq llrintf128@PLT
 ; X64-NEXT:    popq %rcx
 ; X64-NEXT:    retq
 entry:
