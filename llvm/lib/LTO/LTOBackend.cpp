@@ -627,11 +627,11 @@ static void dropDeadSymbols(Module &Mod, const GVSummaryMapTy &DefinedGlobals,
   std::vector<GlobalValue*> DeadGVs;
 
   for (auto &GV : Mod.global_values()) {
-    auto GUID = GV.getGUIDIfAssigned();
-    if (!GUID)
-      continue;
-
-    if (GlobalValueSummary *GVS = DefinedGlobals.lookup(*GUID))
+    // Bitcode from before GUIDs were stored in metadata has none assigned; its
+    // summary was keyed by the name-based GUID, so look that up instead of
+    // keeping a dead body whose callees may already be gone.
+    if (GlobalValueSummary *GVS =
+            DefinedGlobals.lookup(GV.getGUIDOrFallback()))
       if (!Index.isGlobalValueLive(GVS)) {
         DeadGVs.push_back(&GV);
         convertToDeclaration(GV);
