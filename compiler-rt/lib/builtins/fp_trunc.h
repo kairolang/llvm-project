@@ -107,7 +107,14 @@ static const int dstSigFracBits = 10;
 static const int dstExpBits = 5;
 
 #elif defined DST_BFLOAT
+// WebAssembly's backend soft-promotes bf16 like f16: it calls __trunc*bf2 and
+// reads the raw 16 bits from an i32. A __bf16 return is an f32 in the wasm C
+// ABI (bits << 16), which makes every such call a signature mismatch.
+#ifdef __wasm__
+typedef uint16_t dst_t;
+#else
 typedef __bf16 dst_t;
+#endif
 typedef uint16_t dst_rep_t;
 #define DST_REP_C UINT16_C
 static const int dstBits = sizeof(dst_t) * CHAR_BIT;
