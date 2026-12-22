@@ -354,6 +354,20 @@ void AIXTargetCodeGenInfo::setTargetAttributes(
   }
 }
 
+/// Whether Ty is a binary128 floating-point type: __float128, or long double
+/// under -mabi=ieeelongdouble.
+static bool isIEEEQuadType(const ASTContext &Context, QualType Ty) {
+  return Ty->isRealFloatingType() &&
+         &Context.getFloatTypeSemantics(Ty) == &llvm::APFloat::IEEEquad();
+}
+
+/// Without VSX the backend has no register class for binary128 and passes the
+/// value as an integer, in general-purpose registers and the slots behind them.
+static bool passesIEEEQuadInGPRs(const TargetInfo &Target,
+                                 bool IsSoftFloatABI) {
+  return IsSoftFloatABI || !Target.hasFeature("vsx");
+}
+
 // PowerPC-32
 namespace {
 /// PPC32_SVR4_ABIInfo - The 32-bit PowerPC ELF (SVR4) ABI information.
@@ -483,6 +497,39 @@ RValue PPC32_SVR4_ABIInfo::EmitVAArg(CodeGenFunction &CGF, Address VAList,
   //   void *reg_save_area;
   // };
 
+  CGBuilderTy &Builder = CGF.Builder;
+
+  if (isIEEEQuadType(getContext(), Ty)) {
+    if (!passesIEEEQuadInGPRs(getTarget(), IsSoftFloatABI)) {
+      // With VSX a variadic value takes no register: it is in the overflow
+      // area, 16-byte aligned.
+      return emitVoidPtrVAArg(CGF, Builder.CreateStructGEP(VAList, 3), Ty,
+                              /*IsIndirect=*/false,
+                              getContext().getTypeInfoInChars(Ty),
+                              CharUnits::fromQuantity(4),
+                              /*AllowHigherAlign=*/true, Slot);
+    }
+
+    // The backend splits the value into four words. The first two take a
+    // register pair starting at r3, r5, r7 or r9, or else 8-byte aligned stack;
+    // each of the other two takes the next register or stack word. That is how
+    // a 64-bit integer followed by two 32-bit ones is read.
+    ASTContext &Ctx = getContext();
+    Address Temp = CGF.CreateMemTemp(Ty, "vaarg.f128");
+    CharUnits Offset = CharUnits::Zero();
+    for (QualType PartTy :
+         {Ctx.UnsignedLongLongTy, Ctx.UnsignedIntTy, Ctx.UnsignedIntTy}) {
+      llvm::Value *Part =
+          EmitVAArg(CGF, VAList, PartTy, AggValueSlot::ignored())
+              .getScalarVal();
+      Address Dest = Builder.CreateConstInBoundsByteGEP(
+          Temp.withElementType(CGF.Int8Ty), Offset);
+      Builder.CreateStore(Part, Dest.withElementType(Part->getType()));
+      Offset += Ctx.getTypeSizeInChars(PartTy);
+    }
+    return CGF.EmitLoadOfAnyValue(CGF.MakeAddrLValue(Temp, Ty), Slot);
+  }
+
   bool isI64 = Ty->isIntegerType() && getContext().getTypeSize(Ty) == 64;
   bool isInt = !Ty->isFloatingType();
   bool isF64 = Ty->isFloatingType() && getContext().getTypeSize(Ty) == 64;
@@ -490,8 +537,6 @@ RValue PPC32_SVR4_ABIInfo::EmitVAArg(CodeGenFunction &CGF, Address VAList,
   // All aggregates are passed indirectly?  That doesn't seem consistent
   // with the argument-lowering code.
   bool isIndirect = isAggregateTypeForABI(Ty);
-
-  CGBuilderTy &Builder = CGF.Builder;
 
   // The calling convention either uses 1-2 GPRs or 1 FPR.
   Address NumRegsAddr = Address::invalid();
@@ -771,16 +816,11 @@ CharUnits PPC64_SVR4_ABIInfo::getParamTypeAlignment(QualType Ty) const {
   if (const ComplexType *CTy = Ty->getAs<ComplexType>())
     Ty = CTy->getElementType();
 
-  auto FloatUsesVector = [this](QualType Ty){
-    return Ty->isRealFloatingType() && &getContext().getFloatTypeSemantics(
-                                           Ty) == &llvm::APFloat::IEEEquad();
-  };
-
   // Only vector types of size 16 bytes need alignment (larger types are
   // passed via reference, smaller types are not aligned).
   if (Ty->isVectorType()) {
     return CharUnits::fromQuantity(getContext().getTypeSize(Ty) == 128 ? 16 : 8);
-  } else if (FloatUsesVector(Ty)) {
+  } else if (isIEEEQuadType(getContext(), Ty)) {
     // According to ABI document section 'Optional Save Areas': If extended
     // precision floating-point values in IEEE BINARY 128 QUADRUPLE PRECISION
     // format are supported, map them to a single quadword, quadword aligned.
@@ -808,7 +848,7 @@ CharUnits PPC64_SVR4_ABIInfo::getParamTypeAlignment(QualType Ty) const {
   // With special case aggregates, only vector base types need alignment.
   if (AlignAsType) {
     bool UsesVector = AlignAsType->isVectorType() ||
-                      FloatUsesVector(QualType(AlignAsType, 0));
+                      isIEEEQuadType(getContext(), QualType(AlignAsType, 0));
     return CharUnits::fromQuantity(UsesVector ? 16 : 8);
   }
 
@@ -1005,6 +1045,19 @@ RValue PPC64_SVR4_ABIInfo::EmitVAArg(CodeGenFunction &CGF, Address VAListAddr,
   TypeInfo.Align = getParamTypeAlignment(Ty);
 
   CharUnits SlotSize = CharUnits::fromQuantity(8);
+
+  // Without VSX a binary128 value takes two doublewords with no quadword
+  // alignment. This holds for a scalar, a complex and a one-member struct,
+  // which are all passed as fp128. Larger aggregates stay quadword aligned.
+  if (passesIEEEQuadInGPRs(getTarget(), IsSoftFloatABI)) {
+    QualType ElementTy = Ty;
+    if (const ComplexType *CTy = Ty->getAs<ComplexType>())
+      ElementTy = CTy->getElementType();
+    else if (const Type *EltTy = isSingleElementStruct(Ty, getContext()))
+      ElementTy = QualType(EltTy, 0);
+    if (isIEEEQuadType(getContext(), ElementTy))
+      TypeInfo.Align = SlotSize;
+  }
 
   // If we have a complex type and the base type is smaller than 8 bytes,
   // the ABI calls for the real and imaginary parts to be right-adjusted
