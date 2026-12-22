@@ -559,7 +559,10 @@ void llvm::sys::AddSignalHandler(sys::SignalHandlerCallback FnPtr, void *Cookie,
   RegisterHandlers(NeedsPOSIXUtilitySignalHandling);
 }
 
-#if ENABLE_BACKTRACES && defined(HAVE_BACKTRACE) &&                            \
+// The addresses come from backtrace() or, where there is none (musl),
+// _Unwind_Backtrace.
+#if ENABLE_BACKTRACES &&                                                       \
+    (defined(HAVE_BACKTRACE) || defined(HAVE__UNWIND_BACKTRACE)) &&            \
     (defined(__linux__) || defined(__FreeBSD__) ||                             \
      defined(__FreeBSD_kernel__) || defined(__NetBSD__) ||                     \
      defined(__OpenBSD__) || defined(__DragonFly__))
