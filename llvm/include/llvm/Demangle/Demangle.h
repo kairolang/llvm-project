@@ -75,6 +75,16 @@ DEMANGLE_ABI char *rustDemangle(std::string_view MangledName);
 // Demangles a D mangled symbol.
 DEMANGLE_ABI char *dlangDemangle(std::string_view MangledName);
 
+/// Demangles a Kairo mangled symbol. The parser is Kairo's kairo_rt_demangle
+/// and is not part of LLVM: a program that links it stores its address here
+/// before the first call of a demangler. While this is null, Kairo symbols are
+/// left mangled. The function writes at most Capacity bytes to Out, the
+/// terminator included, and returns the length of the whole text. The text of a
+/// symbol it refuses is the symbol.
+using KairoDemanglerTy = size_t (*)(const char *Symbol, size_t Length,
+                                    char *Out, size_t Capacity, unsigned Flags);
+DEMANGLE_ABI extern KairoDemanglerTy KairoDemangler;
+
 /// Attempt to demangle a string using different demangling schemes.
 /// The function uses heuristics to determine which demangling scheme to use.
 /// \param MangledName - reference to string to demangle.

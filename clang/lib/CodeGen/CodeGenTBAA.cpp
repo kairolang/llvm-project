@@ -38,7 +38,8 @@ CodeGenTBAA::CodeGenTBAA(ASTContext &Ctx, CodeGenTypes &CGTypes,
                          const LangOptions &Features)
     : Context(Ctx), CGTypes(CGTypes), Module(M), CodeGenOpts(CGO),
       Features(Features),
-      MangleCtx(ItaniumMangleContext::create(Ctx, Ctx.getDiagnostics())),
+      MangleCtx(Ctx.applyMangleContextFactory(
+          ItaniumMangleContext::create(Ctx, Ctx.getDiagnostics()))),
       MDHelper(M.getContext()), Root(nullptr), Char(nullptr) {}
 
 CodeGenTBAA::~CodeGenTBAA() {

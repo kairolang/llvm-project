@@ -13507,6 +13507,15 @@ VTableContextBase *ASTContext::getVTableContext() {
   return VTContext.get();
 }
 
+MangleContext *ASTContext::applyMangleContextFactory(MangleContext *Stock) {
+  if (!MangleContextHook)
+    return Stock;
+  [[maybe_unused]] MangleContext::ManglerKind Kind = Stock->getKind();
+  MangleContext *MC = MangleContextHook(Stock);
+  assert(MC->getKind() == Kind && "the hook must keep the kind of mangling");
+  return MC;
+}
+
 MangleContext *ASTContext::createMangleContext(const TargetInfo *T) {
   if (!T)
     T = Target;
@@ -13521,9 +13530,11 @@ MangleContext *ASTContext::createMangleContext(const TargetInfo *T) {
   case TargetCXXABI::WebAssembly:
   case TargetCXXABI::WatchOS:
   case TargetCXXABI::XL:
-    return ItaniumMangleContext::create(*this, getDiagnostics());
+    return applyMangleContextFactory(
+        ItaniumMangleContext::create(*this, getDiagnostics()));
   case TargetCXXABI::Microsoft:
-    return MicrosoftMangleContext::create(*this, getDiagnostics());
+    return applyMangleContextFactory(
+        MicrosoftMangleContext::create(*this, getDiagnostics()));
   }
   llvm_unreachable("Unsupported ABI");
 }

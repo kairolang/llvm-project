@@ -35,6 +35,7 @@
 #include "llvm/ADT/DenseMapInfo.h"
 #include "llvm/ADT/DenseSet.h"
 #include "llvm/ADT/FoldingSet.h"
+#include "llvm/ADT/FunctionExtras.h"
 #include "llvm/ADT/IntrusiveRefCntPtr.h"
 #include "llvm/ADT/MapVector.h"
 #include "llvm/ADT/PointerIntPair.h"
@@ -2953,6 +2954,24 @@ public:
 
   VTableContextBase *getVTableContext();
 
+  /// Hook allowing an embedder to choose the names of declarations and types.
+  /// It takes ownership of the context clang made and returns the one to use,
+  /// which has the same MangleContext::getKind() and belongs to the caller. It
+  /// is asked once per context, and a compilation makes several.
+  ///
+  /// The kind is not always the target's: TBAA uses an Itanium context on every
+  /// target, and createMangleContext can be given the auxiliary target.
+  /// createDeviceMangleContext does not ask the hook, so the hook must leave
+  /// the names of CUDA and HIP device entities as they are.
+  using MangleContextFactory =
+      llvm::unique_function<MangleContext *(MangleContext *Stock)>;
+  void setMangleContextFactory(MangleContextFactory F) {
+    MangleContextHook = std::move(F);
+  }
+
+  /// Returns what the hook makes of \p Stock, or \p Stock if none is set.
+  MangleContext *applyMangleContextFactory(MangleContext *Stock);
+
   /// If \p T is null pointer, assume the target in ASTContext.
   MangleContext *createMangleContext(const TargetInfo *T = nullptr);
 
@@ -3839,6 +3858,8 @@ private:
   std::vector<Decl *> TraversalScope;
 
   std::unique_ptr<VTableContextBase> VTContext;
+
+  MangleContextFactory MangleContextHook;
 
   void ReleaseDeclContextMaps();
 

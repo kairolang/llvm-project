@@ -3658,19 +3658,22 @@ llvm::GlobalVariable *ItaniumRTTIBuilder::GetAddrOfTypeName(
   llvm::raw_svector_ostream Out(Name);
   CGM.getCXXABI().getMangleContext().mangleCXXRTTIName(Ty, Out);
 
-  // We know that the mangled name of the type starts at index 4 of the
+  // We know that the mangled name of the type follows the prefix of the
   // mangled name of the typename, so we can just index into it in order to
-  // get the mangled name of the type.
+  // get the mangled name of the type. The prefix is "_ZTS", or for a Kairo type
+  // "_K", the digits of the Kairo ABI version if it has any, and "Dn".
+  size_t Prefix = Name.starts_with("_K") ? Name.find("Dn") + 2 : 4;
   llvm::Constant *Init;
   if (CGM.getTriple().isOSzOS()) {
     // On z/OS, typename is stored as 2 encodings: EBCDIC followed by ASCII.
     SmallString<256> DualEncodedName;
-    llvm::ConverterEBCDIC::convertToEBCDIC(Name.substr(4), DualEncodedName);
+    llvm::ConverterEBCDIC::convertToEBCDIC(Name.substr(Prefix),
+                                           DualEncodedName);
     DualEncodedName += '\0';
-    DualEncodedName += Name.substr(4);
+    DualEncodedName += Name.substr(Prefix);
     Init = llvm::ConstantDataArray::getString(VMContext, DualEncodedName);
   } else
-    Init = llvm::ConstantDataArray::getString(VMContext, Name.substr(4));
+    Init = llvm::ConstantDataArray::getString(VMContext, Name.substr(Prefix));
 
   auto Align = CGM.getContext().getTypeAlignInChars(CGM.getContext().CharTy);
 

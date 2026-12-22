@@ -12,6 +12,7 @@
 
 #include "llvm/Demangle/Demangle.h"
 #include "llvm/Demangle/StringViewExtras.h"
+#include <algorithm>
 #include <cctype>
 #include <cstdlib>
 #include <string_view>
@@ -57,6 +58,29 @@ static bool isRustEncoding(std::string_view S) { return starts_with(S, "_R"); }
 
 static bool isDLangEncoding(std::string_view S) { return starts_with(S, "_D"); }
 
+llvm::KairoDemanglerTy llvm::KairoDemangler = nullptr;
+
+// A refused symbol comes back with its unprintable bytes escaped, so a name
+// that has one cannot be told from a demangled one.
+static bool isKairoEncoding(std::string_view S) {
+  auto IsPrintable = [](char C) { return C >= ' ' && C <= '~'; };
+  return starts_with(S, "_K") && std::all_of(S.begin(), S.end(), IsPrintable);
+}
+
+static char *kairoDemangle(std::string_view S) {
+  if (!llvm::KairoDemangler)
+    return nullptr;
+  size_t Size = llvm::KairoDemangler(S.data(), S.size(), nullptr, 0, 0) + 1;
+  char *Text = static_cast<char *>(std::malloc(Size));
+  if (!Text)
+    return nullptr;
+  llvm::KairoDemangler(S.data(), S.size(), Text, Size, 0);
+  if (S != Text)
+    return Text;
+  std::free(Text);
+  return nullptr;
+}
+
 bool llvm::nonMicrosoftDemangle(std::string_view MangledName,
                                 std::string &Result, bool CanHaveLeadingDot,
                                 bool ParseParams) {
@@ -74,6 +98,8 @@ bool llvm::nonMicrosoftDemangle(std::string_view MangledName,
     Demangled = rustDemangle(MangledName);
   else if (isDLangEncoding(MangledName))
     Demangled = dlangDemangle(MangledName);
+  else if (isKairoEncoding(MangledName))
+    Demangled = kairoDemangle(MangledName);
 
   if (!Demangled)
     return false;
