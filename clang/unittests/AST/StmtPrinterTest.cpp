@@ -331,6 +331,22 @@ TEST(StmtPrinter, FullyQualifiedDeclRefExpr) {
       StdVer::CXX17, "void A() { int local = 0; (void)local; }",
       declRefExpr(to(varDecl(hasName("local")))).bind("id"), "local",
       FullyQualified));
+
+  // A template parameter is never qualified. Its context would be the partial
+  // specialization, whose arguments name it again.
+  ASSERT_TRUE(PrintedStmtCXXMatches(
+      StdVer::CXX17,
+      R"cpp(
+        namespace ns {
+        template <class T> struct A;
+        template <unsigned N> struct A<char[N]> {
+          unsigned size() { return N; }
+        };
+        }
+      )cpp",
+      declRefExpr(to(nonTypeTemplateParmDecl()), hasAncestor(returnStmt()))
+          .bind("id"),
+      "N", FullyQualified));
 }
 
 TEST(StmtPrinter, ParamsUglified) {
