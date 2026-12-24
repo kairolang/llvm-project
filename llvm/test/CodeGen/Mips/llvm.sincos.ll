@@ -780,7 +780,7 @@ define { fp128, fp128 } @test_sincos_f128(fp128 %a) #0 {
 ; MIPSEL-NEXT:    lw $7, 80($sp)
 ; MIPSEL-NEXT:    move $4, $5
 ; MIPSEL-NEXT:    move $5, $6
-; MIPSEL-NEXT:    jal sincosl
+; MIPSEL-NEXT:    jal sincosf128
 ; MIPSEL-NEXT:    move $6, $1
 ; MIPSEL-NEXT:    lw $1, 52($sp)
 ; MIPSEL-NEXT:    lw $2, 24($sp)
@@ -817,7 +817,7 @@ define { fp128, fp128 } @test_sincos_f128(fp128 %a) #0 {
 ; SOFT-FLOAT-32-NEXT:    lw $7, 80($sp)
 ; SOFT-FLOAT-32-NEXT:    move $4, $5
 ; SOFT-FLOAT-32-NEXT:    move $5, $6
-; SOFT-FLOAT-32-NEXT:    jal sincosl
+; SOFT-FLOAT-32-NEXT:    jal sincosf128
 ; SOFT-FLOAT-32-NEXT:    move $6, $1
 ; SOFT-FLOAT-32-NEXT:    lw $1, 52($sp)
 ; SOFT-FLOAT-32-NEXT:    lw $2, 24($sp)
@@ -873,7 +873,7 @@ define { <2 x fp128>, <2 x fp128> } @test_sincos_v2f128(<2 x fp128> %a) #0 {
 ; MIPSEL-NEXT:    sw $2, 16($sp)
 ; MIPSEL-NEXT:    lw $6, 112($sp)
 ; MIPSEL-NEXT:    lw $7, 116($sp)
-; MIPSEL-NEXT:    jal sincosl
+; MIPSEL-NEXT:    jal sincosf128
 ; MIPSEL-NEXT:    move $4, $1
 ; MIPSEL-NEXT:    addiu $1, $sp, 56
 ; MIPSEL-NEXT:    sw $1, 20($sp)
@@ -883,7 +883,7 @@ define { <2 x fp128>, <2 x fp128> } @test_sincos_v2f128(<2 x fp128> %a) #0 {
 ; MIPSEL-NEXT:    lw $5, 124($sp)
 ; MIPSEL-NEXT:    lw $6, 128($sp)
 ; MIPSEL-NEXT:    lw $7, 132($sp)
-; MIPSEL-NEXT:    jal sincosl
+; MIPSEL-NEXT:    jal sincosf128
 ; MIPSEL-NEXT:    nop
 ; MIPSEL-NEXT:    lw $1, 36($sp)
 ; MIPSEL-NEXT:    lw $2, 56($sp)
@@ -936,7 +936,7 @@ define { <2 x fp128>, <2 x fp128> } @test_sincos_v2f128(<2 x fp128> %a) #0 {
 ; SOFT-FLOAT-32-NEXT:    sw $2, 16($sp)
 ; SOFT-FLOAT-32-NEXT:    lw $6, 112($sp)
 ; SOFT-FLOAT-32-NEXT:    lw $7, 116($sp)
-; SOFT-FLOAT-32-NEXT:    jal sincosl
+; SOFT-FLOAT-32-NEXT:    jal sincosf128
 ; SOFT-FLOAT-32-NEXT:    move $4, $1
 ; SOFT-FLOAT-32-NEXT:    addiu $1, $sp, 56
 ; SOFT-FLOAT-32-NEXT:    sw $1, 20($sp)
@@ -946,7 +946,7 @@ define { <2 x fp128>, <2 x fp128> } @test_sincos_v2f128(<2 x fp128> %a) #0 {
 ; SOFT-FLOAT-32-NEXT:    lw $5, 124($sp)
 ; SOFT-FLOAT-32-NEXT:    lw $6, 128($sp)
 ; SOFT-FLOAT-32-NEXT:    lw $7, 132($sp)
-; SOFT-FLOAT-32-NEXT:    jal sincosl
+; SOFT-FLOAT-32-NEXT:    jal sincosf128
 ; SOFT-FLOAT-32-NEXT:    nop
 ; SOFT-FLOAT-32-NEXT:    lw $1, 36($sp)
 ; SOFT-FLOAT-32-NEXT:    lw $2, 56($sp)

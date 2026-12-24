@@ -3439,6 +3439,7 @@ def LegacyDefaultSystemLibrary
          LibmHasSinCosF32, LibmHasSinCosF64, LibmHasSinCosF128,
          exp10f, exp10, exp10l_f128,
          __powisf2, __powidf2, __powitf2_f128,
+         F128LibmLibcalls,
          LibcallImpls<(add Int128RTLibcalls), isArch64Bit>,
          DefaultStackProtector, DefaultSafeStackGlobals
 )>;

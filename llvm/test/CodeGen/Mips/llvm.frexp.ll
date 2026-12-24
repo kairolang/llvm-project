@@ -451,7 +451,7 @@ define { fp128, i32 } @test_frexp_fp128_i32(fp128 %a) nounwind {
 ; MIPSEL-NEXT:    lw $7, 56($sp)
 ; MIPSEL-NEXT:    move $4, $5
 ; MIPSEL-NEXT:    move $5, $6
-; MIPSEL-NEXT:    jal frexpl
+; MIPSEL-NEXT:    jal frexpf128
 ; MIPSEL-NEXT:    move $6, $1
 ; MIPSEL-NEXT:    sw $5, 12($16)
 ; MIPSEL-NEXT:    sw $4, 8($16)
@@ -476,7 +476,7 @@ define { fp128, i32 } @test_frexp_fp128_i32(fp128 %a) nounwind {
 ; SOFT-FLOAT-32-NEXT:    lw $7, 56($sp)
 ; SOFT-FLOAT-32-NEXT:    move $4, $5
 ; SOFT-FLOAT-32-NEXT:    move $5, $6
-; SOFT-FLOAT-32-NEXT:    jal frexpl
+; SOFT-FLOAT-32-NEXT:    jal frexpf128
 ; SOFT-FLOAT-32-NEXT:    move $6, $1
 ; SOFT-FLOAT-32-NEXT:    sw $5, 12($16)
 ; SOFT-FLOAT-32-NEXT:    sw $4, 8($16)
@@ -520,7 +520,7 @@ define { <2 x fp128>, <2 x i32> } @test_frexp_v2fp128_v2i32(<2 x fp128> %a) noun
 ; MIPSEL-NEXT:    lw $5, 76($sp)
 ; MIPSEL-NEXT:    lw $6, 80($sp)
 ; MIPSEL-NEXT:    lw $7, 84($sp)
-; MIPSEL-NEXT:    jal frexpl
+; MIPSEL-NEXT:    jal frexpf128
 ; MIPSEL-NEXT:    nop
 ; MIPSEL-NEXT:    addiu $1, $sp, 24
 ; MIPSEL-NEXT:    sw $1, 16($sp)
@@ -531,7 +531,7 @@ define { <2 x fp128>, <2 x i32> } @test_frexp_v2fp128_v2i32(<2 x fp128> %a) noun
 ; MIPSEL-NEXT:    sw $3, 20($18)
 ; MIPSEL-NEXT:    sw $2, 16($18)
 ; MIPSEL-NEXT:    move $4, $17
-; MIPSEL-NEXT:    jal frexpl
+; MIPSEL-NEXT:    jal frexpf128
 ; MIPSEL-NEXT:    move $5, $16
 ; MIPSEL-NEXT:    sw $5, 12($18)
 ; MIPSEL-NEXT:    sw $4, 8($18)
@@ -564,7 +564,7 @@ define { <2 x fp128>, <2 x i32> } @test_frexp_v2fp128_v2i32(<2 x fp128> %a) noun
 ; SOFT-FLOAT-32-NEXT:    lw $5, 76($sp)
 ; SOFT-FLOAT-32-NEXT:    lw $6, 80($sp)
 ; SOFT-FLOAT-32-NEXT:    lw $7, 84($sp)
-; SOFT-FLOAT-32-NEXT:    jal frexpl
+; SOFT-FLOAT-32-NEXT:    jal frexpf128
 ; SOFT-FLOAT-32-NEXT:    nop
 ; SOFT-FLOAT-32-NEXT:    addiu $1, $sp, 24
 ; SOFT-FLOAT-32-NEXT:    sw $1, 16($sp)
@@ -575,7 +575,7 @@ define { <2 x fp128>, <2 x i32> } @test_frexp_v2fp128_v2i32(<2 x fp128> %a) noun
 ; SOFT-FLOAT-32-NEXT:    sw $3, 20($18)
 ; SOFT-FLOAT-32-NEXT:    sw $2, 16($18)
 ; SOFT-FLOAT-32-NEXT:    move $4, $17
-; SOFT-FLOAT-32-NEXT:    jal frexpl
+; SOFT-FLOAT-32-NEXT:    jal frexpf128
 ; SOFT-FLOAT-32-NEXT:    move $5, $16
 ; SOFT-FLOAT-32-NEXT:    sw $5, 12($18)
 ; SOFT-FLOAT-32-NEXT:    sw $4, 8($18)

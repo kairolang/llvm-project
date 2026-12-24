@@ -249,6 +249,9 @@ private:
       // Android x86-64 has a binary128 long double.
       return !TT.isAndroid();
     case Triple::x86:
+    // o32 long double is double. n32 and n64 (mips64 triples) use binary128.
+    case Triple::mips:
+    case Triple::mipsel:
     case Triple::arm:
     case Triple::armeb:
     case Triple::thumb:

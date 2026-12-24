@@ -641,6 +641,7 @@ AArch64TargetLowering::AArch64TargetLowering(const TargetMachine &TM,
   setOperationAction(ISD::SELECT, MVT::f128, Custom);
   setOperationAction(ISD::SELECT_CC, MVT::f128, Custom);
   setOperationAction(ISD::FP_EXTEND, MVT::f128, Custom);
+  setOperationAction(ISD::STRICT_FP_EXTEND, MVT::f128, Custom);
   // FIXME: f128 FMINIMUM and FMAXIMUM (including STRICT versions) currently
   // aren't handled.
 
@@ -4889,21 +4890,22 @@ SDValue AArch64TargetLowering::LowerFP_EXTEND(SDValue Op,
   bool IsStrict = Op->isStrictFPOpcode();
   SDValue Op0 = Op.getOperand(IsStrict ? 1 : 0);
   EVT Op0VT = Op0.getValueType();
+  // Split bf16->f64 and bf16->f128 extends into two fpextends.
+  if (Op0VT == MVT::bf16) {
+    if (IsStrict) {
+      SDValue Ext1 =
+          DAG.getNode(ISD::STRICT_FP_EXTEND, SDLoc(Op), {MVT::f32, MVT::Other},
+                      {Op.getOperand(0), Op0});
+      return DAG.getNode(ISD::STRICT_FP_EXTEND, SDLoc(Op), {VT, MVT::Other},
+                         {Ext1.getValue(1), Ext1});
+    }
+    return DAG.getNode(ISD::FP_EXTEND, SDLoc(Op), VT,
+                       DAG.getNode(ISD::FP_EXTEND, SDLoc(Op), MVT::f32, Op0));
+  }
   if (VT == MVT::f64) {
     // FP16->FP32 extends are legal for v32 and v4f32.
     if (Op0VT == MVT::f32 || Op0VT == MVT::f16)
       return Op;
-    // Split bf16->f64 extends into two fpextends.
-    if (Op0VT == MVT::bf16 && IsStrict) {
-      SDValue Ext1 =
-          DAG.getNode(ISD::STRICT_FP_EXTEND, SDLoc(Op), {MVT::f32, MVT::Other},
-                      {Op0, Op.getOperand(0)});
-      return DAG.getNode(ISD::STRICT_FP_EXTEND, SDLoc(Op), {VT, MVT::Other},
-                         {Ext1, Ext1.getValue(1)});
-    }
-    if (Op0VT == MVT::bf16)
-      return DAG.getNode(ISD::FP_EXTEND, SDLoc(Op), VT,
-                         DAG.getNode(ISD::FP_EXTEND, SDLoc(Op), MVT::f32, Op0));
     return SDValue();
   }
 
@@ -4985,6 +4987,17 @@ SDValue AArch64TargetLowering::LowerFP_ROUND(SDValue Op,
 
   if (useSVEForFixedLengthVectorVT(SrcVT, !Subtarget->isNeonAvailable()))
     return LowerFixedLengthFPRoundToSVE(Op, DAG);
+
+  // The generic expansion goes through f32 and can't select its scalar parts
+  // here. The libcall rounds once.
+  if (VT == MVT::bf16 && SrcVT == MVT::f128) {
+    MakeLibCallOptions CallOptions;
+    SDLoc DL(Op);
+    auto [Result, Chain] =
+        makeLibCall(DAG, RTLIB::getFPROUND(SrcVT, VT), VT, SrcVal, CallOptions,
+                    DL, IsStrict ? Op.getOperand(0) : SDValue());
+    return IsStrict ? DAG.getMergeValues({Result, Chain}, DL) : Result;
+  }
 
   // Expand cases where the result type is BF16 but we don't have hardware
   // instructions to lower it.

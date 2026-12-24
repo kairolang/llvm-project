@@ -1,5 +1,5 @@
-; RUN: llc < %s -mtriple=mips64el -mattr=+soft-float | FileCheck %s
-; RUN: llc < %s -mtriple=mips -mattr=+soft-float     | FileCheck %s
+; RUN: llc < %s -mtriple=mips64el -mattr=+soft-float | FileCheck %s --check-prefixes=CHECK,LDBL
+; RUN: llc < %s -mtriple=mips -mattr=+soft-float     | FileCheck %s --check-prefixes=CHECK,F128
 
 define signext i32 @testmswh(half %x) {
 ; CHECK-LABEL: testmswh:
@@ -54,7 +54,8 @@ entry:
 
 define signext i32 @testmswl(fp128 %x) {
 ; CHECK-LABEL: testmswl:
-; CHECK:       jal     lrintl
+; LDBL:        jal     lrintl
+; F128:        jal     lrintf128
 entry:
   %0 = tail call i64 @llvm.lrint.i64.f128(fp128 %x)
   %conv = trunc i64 %0 to i32
@@ -63,7 +64,8 @@ entry:
 
 define signext i64 @testmsll(fp128 %x) {
 ; CHECK-LABEL: testmsll:
-; CHECK:       jal     lrintl
+; LDBL:        jal     lrintl
+; F128:        jal     lrintf128
 entry:
   %0 = tail call i64 @llvm.lrint.i64.f128(fp128 %x)
   ret i64 %0

@@ -926,7 +926,8 @@ X86TargetLowering::X86TargetLowering(const X86TargetMachine &TM,
     setOperationAction(ISD::STRICT_FSIN,  MVT::f128, LibCall);
     setOperationAction(ISD::FCOS,         MVT::f128, LibCall);
     setOperationAction(ISD::STRICT_FCOS,  MVT::f128, LibCall);
-    setOperationAction(ISD::FSINCOS,      MVT::f128, LibCall);
+    // Expand splits into sin + cos where the C library has no sincosf128.
+    setOperationAction(ISD::FSINCOS,      MVT::f128, Expand);
     setOperationAction(ISD::FTAN,         MVT::f128, LibCall);
     setOperationAction(ISD::STRICT_FTAN,  MVT::f128, LibCall);
     // clang-format on

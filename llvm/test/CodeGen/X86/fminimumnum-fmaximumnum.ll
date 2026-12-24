@@ -3911,7 +3911,7 @@ define fp128 @test_fmaximumnum_fp128(fp128 %x, fp128 %y) nounwind {
 ; X86-NEXT:    leal {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    movl %eax, (%esp)
 ; X86-NEXT:    vzeroupper
-; X86-NEXT:    calll fmaximum_numl
+; X86-NEXT:    calll fmaximum_numf128
 ; X86-NEXT:    subl $4, %esp
 ; X86-NEXT:    vmovaps {{[0-9]+}}(%esp), %xmm0
 ; X86-NEXT:    vmovaps %xmm0, (%esi)
@@ -4101,7 +4101,7 @@ define fp128 @test_fminimumnum_fp128(fp128 %x, fp128 %y) nounwind {
 ; X86-NEXT:    leal {{[0-9]+}}(%esp), %eax
 ; X86-NEXT:    movl %eax, (%esp)
 ; X86-NEXT:    vzeroupper
-; X86-NEXT:    calll fminimum_numl
+; X86-NEXT:    calll fminimum_numf128
 ; X86-NEXT:    subl $4, %esp
 ; X86-NEXT:    vmovaps {{[0-9]+}}(%esp), %xmm0
 ; X86-NEXT:    vmovaps %xmm0, (%esi)

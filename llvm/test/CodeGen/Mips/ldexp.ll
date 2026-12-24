@@ -131,7 +131,7 @@ define fp128 @ldexp_f128(fp128 %arg0, i32 %arg1) nounwind {
 ; SOFT-NEXT:    addiu $sp, $sp, -32
 ; SOFT-NEXT:    sw $ra, 28($sp) # 4-byte Folded Spill
 ; SOFT-NEXT:    lw $1, 48($sp)
-; SOFT-NEXT:    jal ldexpl
+; SOFT-NEXT:    jal ldexpf128
 ; SOFT-NEXT:    sw $1, 16($sp)
 ; SOFT-NEXT:    lw $ra, 28($sp) # 4-byte Folded Reload
 ; SOFT-NEXT:    jr $ra
