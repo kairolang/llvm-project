@@ -6,7 +6,7 @@
 
 #include "fp_test.h"
 
-#if HAS_80_BIT_LONG_DOUBLE && defined(__x86_64__)
+#if HAS_80_BIT_LONG_DOUBLE && (defined(__x86_64__) || defined(__i386__))
 
 __bf16 __truncxfbf2(xf_float f);
 

@@ -4,7 +4,8 @@
 #include "int_lib.h"
 #include <stdio.h>
 
-#if __LDBL_MANT_DIG__ == 64 && defined(__x86_64__) &&                          \
+#if __LDBL_MANT_DIG__ == 64 &&                                                 \
+    (defined(__x86_64__) || defined(__i386__)) &&                              \
     (defined(__FLOAT128__) || defined(__SIZEOF_FLOAT128__))
 
 #include "fp_test.h"
@@ -23,12 +24,13 @@ int test__extendxftf2(long double a, uint64_t expectedHi, uint64_t expectedLo) {
   return ret;
 }
 
-char assumption_1[sizeof(long double) * CHAR_BIT == 128] = {0};
+char assumption_1[sizeof(long double) * CHAR_BIT >= 80] = {0};
 
 #endif
 
 int main() {
-#if __LDBL_MANT_DIG__ == 64 && defined(__x86_64__) &&                          \
+#if __LDBL_MANT_DIG__ == 64 &&                                                 \
+    (defined(__x86_64__) || defined(__i386__)) &&                              \
     (defined(__FLOAT128__) || defined(__SIZEOF_FLOAT128__))
   // qNaN
   if (test__extendxftf2(makeQNaN80(), UINT64_C(0x7fff800000000000),
