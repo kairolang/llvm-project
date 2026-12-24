@@ -431,7 +431,9 @@ void CodeGenFunction::PopCleanupBlocks(
   bool HadBranches = false;
   while (EHStack.stable_begin() != Old) {
     EHCleanupScope &Scope = cast<EHCleanupScope>(*EHStack.begin());
-    HadBranches |= Scope.hasBranches();
+    // A goto to a label not emitted yet is a fixup, not a branch.
+    HadBranches |= Scope.hasBranches() ||
+                   EHStack.getNumBranchFixups() != Scope.getFixupDepth();
 
     // As long as Old strictly encloses the scope's enclosing normal
     // cleanup, we're going to emit another normal cleanup which
@@ -690,17 +692,19 @@ void CodeGenFunction::PopCleanupBlock(bool FallthroughIsBranchThrough,
   // - whether there are branch-throughs or branch-afters
   bool HasExistingBranches = Scope.hasBranches();
 
-  // - whether there's a fallthrough
-  llvm::BasicBlock *FallthroughSource = Builder.GetInsertBlock();
-  bool HasFallthrough =
-      FallthroughSource != nullptr && (IsActive || HasExistingBranches);
-
   // Branch-through fall-throughs leave the insertion point set to the
   // end of the last cleanup, which points to the current scope.  The
   // rest of IR gen doesn't need to worry about this; it only happens
   // during the execution of PopCleanupBlocks().
+  llvm::BasicBlock *FallthroughSource = Builder.GetInsertBlock();
   bool HasPrebranchedFallthrough =
       (FallthroughSource && FallthroughSource->hasTerminator());
+
+  // - whether there's a fallthrough.  A prebranched one into an inactive
+  //   cleanup that fixups keep runs through it, the active flag skips the code.
+  bool HasFallthrough = FallthroughSource != nullptr &&
+                        (IsActive || HasExistingBranches ||
+                         (HasFixups && HasPrebranchedFallthrough));
 
   // If this is a normal cleanup, then having a prebranched
   // fallthrough implies that the fallthrough source unconditionally
