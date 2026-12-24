@@ -33,7 +33,8 @@
 #if defined(_LIBUNWIND_TARGET_LINUX) &&                                        \
     (defined(_LIBUNWIND_TARGET_AARCH64) ||                                     \
      defined(_LIBUNWIND_TARGET_LOONGARCH) ||                                   \
-     defined(_LIBUNWIND_TARGET_RISCV) || defined(_LIBUNWIND_TARGET_S390X))
+     defined(_LIBUNWIND_TARGET_RISCV) || defined(_LIBUNWIND_TARGET_S390X) ||   \
+     defined(_LIBUNWIND_TARGET_I386) || defined(_LIBUNWIND_TARGET_X86_64))
 #include <errno.h>
 #include <signal.h>
 #include <sys/syscall.h>
@@ -1049,6 +1050,17 @@ private:
   bool setInfoForSigReturn(Registers_s390x &);
   int stepThroughSigReturn(Registers_s390x &);
 #endif
+#if defined(_LIBUNWIND_TARGET_I386)
+  bool setInfoForSigReturn(Registers_x86 &);
+  int stepThroughSigReturn(Registers_x86 &);
+#endif
+#if defined(_LIBUNWIND_TARGET_X86_64)
+  bool setInfoForSigReturn(Registers_x86_64 &);
+  int stepThroughSigReturn(Registers_x86_64 &);
+#endif
+#if defined(_LIBUNWIND_TARGET_I386) || defined(_LIBUNWIND_TARGET_X86_64)
+  void skipNullFrame();
+#endif
   template <typename Registers> bool setInfoForSigReturn(Registers &) {
     return false;
   }
@@ -1076,6 +1088,10 @@ private:
 #else
     typename R::link_reg_t pc = this->getReg(UNW_REG_IP);
 #endif
+    // The CFI instructions applied are the ones before pc. A signal frame's IP
+    // is the instruction not yet executed, whose row is included.
+    if (_isSignalFrame)
+      ++pc;
     return DwarfInstructions<A, R>::stepWithDwarf(
         _addressSpace, pc, (pint_t)_info.unwind_info, _registers,
         _isSignalFrame, stage2);
@@ -3277,6 +3293,141 @@ int UnwindCursor<A, R>::stepThroughSigReturn(Registers_s390x &) {
 }
 #endif // defined(_LIBUNWIND_CHECK_LINUX_SIGRETURN) &&
        // defined(_LIBUNWIND_TARGET_S390X)
+
+#if defined(_LIBUNWIND_CHECK_LINUX_SIGRETURN) &&                               \
+    defined(_LIBUNWIND_TARGET_X86_64)
+template <typename A, typename R>
+bool UnwindCursor<A, R>::setInfoForSigReturn(Registers_x86_64 &) {
+  const pint_t pc = static_cast<pint_t>(getReg(UNW_REG_IP));
+  // The PC might contain an invalid address if the unwind info is bad, so
+  // directly accessing it could cause a SIGSEGV. The trampoline is 9 bytes,
+  // one more than isReadableAddr checks.
+  if (!isReadableAddr(pc) || !isReadableAddr(pc + 1))
+    return false;
+  // Look for the two instructions of the sigreturn trampoline, the same in
+  // glibc and in musl's __restore_rt, which has no unwind info:
+  //
+  // 48 c7 c0 0f 00 00 00   mov $0xf, %rax
+  // 0f 05                  syscall
+  if (_addressSpace.get64(pc) != 0x0f0000000fc0c748ULL ||
+      _addressSpace.get8(pc + 8) != 0x05)
+    return false;
+
+  _info = {};
+  _info.start_ip = pc;
+  _info.end_ip = pc + 9;
+  _isSigReturn = true;
+  return true;
+}
+
+template <typename A, typename R>
+int UnwindCursor<A, R>::stepThroughSigReturn(Registers_x86_64 &) {
+  // The handler's return popped the first field of the kernel's rt_sigframe, so
+  // sp points to its ucontext_t struct:
+  //  - 8-byte long (uc_flags)
+  //  - 8-byte pointer (uc_link)
+  //  - 24-byte uc_stack
+  //  - struct sigcontext uc_mcontext
+  // [1]
+  // https://github.com/torvalds/linux/blob/master/arch/x86/include/uapi/asm/sigcontext.h
+  const pint_t kOffsetSpToSigcontext = 8 + 8 + 24;
+  // The order of the registers in struct sigcontext.
+  static const int kRegs[] = {UNW_X86_64_R8,  UNW_X86_64_R9,  UNW_X86_64_R10,
+                              UNW_X86_64_R11, UNW_X86_64_R12, UNW_X86_64_R13,
+                              UNW_X86_64_R14, UNW_X86_64_R15, UNW_X86_64_RDI,
+                              UNW_X86_64_RSI, UNW_X86_64_RBP, UNW_X86_64_RBX,
+                              UNW_X86_64_RDX, UNW_X86_64_RAX, UNW_X86_64_RCX,
+                              UNW_X86_64_RSP, UNW_X86_64_RIP};
+
+  pint_t sigctx = _registers.getSP() + kOffsetSpToSigcontext;
+  for (int reg : kRegs) {
+    _registers.setRegister(reg, _addressSpace.get64(sigctx));
+    sigctx += 8;
+  }
+  _isSignalFrame = true;
+  skipNullFrame();
+  return UNW_STEP_SUCCESS;
+}
+#endif // defined(_LIBUNWIND_CHECK_LINUX_SIGRETURN) &&
+       // defined(_LIBUNWIND_TARGET_X86_64)
+
+#if defined(_LIBUNWIND_CHECK_LINUX_SIGRETURN) && defined(_LIBUNWIND_TARGET_I386)
+template <typename A, typename R>
+bool UnwindCursor<A, R>::setInfoForSigReturn(Registers_x86 &) {
+  const pint_t pc = static_cast<pint_t>(getReg(UNW_REG_IP));
+  // The PC might contain an invalid address if the unwind info is bad, so
+  // directly accessing it could cause a SIGSEGV.
+  if (!isReadableAddr(pc))
+    return false;
+  // Look for one of the two sigreturn trampolines, the same in glibc and in
+  // musl, which has no unwind info for them:
+  //
+  // b8 ad 00 00 00   mov $0xad, %eax    (rt_sigreturn, with SA_SIGINFO)
+  // cd 80            int $0x80
+  //
+  // 58               pop %eax           (sigreturn, without)
+  // b8 77 00 00 00   mov $0x77, %eax
+  // cd 80            int $0x80
+  const uint64_t code = _addressSpace.get64(pc);
+  if ((code & 0x00ffffffffffffffULL) != 0x0080cd000000adb8ULL &&
+      code != 0x80cd00000077b858ULL)
+    return false;
+
+  _info = {};
+  _info.start_ip = pc;
+  _info.end_ip = pc + 8;
+  _isSigReturn = true;
+  return true;
+}
+
+template <typename A, typename R>
+int UnwindCursor<A, R>::stepThroughSigReturn(Registers_x86 &) {
+  // The handler's return popped the first field of the kernel's frame, so sp
+  // points to the signal number. A struct rt_sigframe continues with
+  //  - 4-byte pointers to the siginfo and the ucontext_t. They are the
+  //    handler's second and third parameters, which it may overwrite
+  //  - 128-byte siginfo
+  //  - ucontext_t, which is uc_flags, uc_link and the 12-byte uc_stack followed
+  //    by struct sigcontext uc_mcontext
+  // and a struct sigframe continues with the struct sigcontext itself.
+  // [1]
+  // https://github.com/torvalds/linux/blob/master/arch/x86/include/asm/sigframe.h
+  const pint_t sp = _registers.getSP();
+  const bool isRt =
+      _addressSpace.get8(static_cast<pint_t>(getReg(UNW_REG_IP))) == 0xb8;
+  const pint_t sigctx = sp + (isRt ? 12 + 128 + 20 : 4);
+
+  // struct sigcontext starts with the four segment registers. The i386 psABI
+  // numbers esp 4 and ebp 5, the reverse of the UNW_X86_ names used off Apple.
+  _registers.setRegister(UNW_X86_EDI, _addressSpace.get32(sigctx + 16));
+  _registers.setRegister(UNW_X86_ESI, _addressSpace.get32(sigctx + 20));
+  _registers.setRegister(UNW_X86_ESP /*ebp*/, _addressSpace.get32(sigctx + 24));
+  _registers.setSP(_addressSpace.get32(sigctx + 28));
+  _registers.setRegister(UNW_X86_EBX, _addressSpace.get32(sigctx + 32));
+  _registers.setRegister(UNW_X86_EDX, _addressSpace.get32(sigctx + 36));
+  _registers.setRegister(UNW_X86_ECX, _addressSpace.get32(sigctx + 40));
+  _registers.setRegister(UNW_X86_EAX, _addressSpace.get32(sigctx + 44));
+  _registers.setIP(_addressSpace.get32(sigctx + 56));
+  _isSignalFrame = true;
+  skipNullFrame();
+  return UNW_STEP_SUCCESS;
+}
+#endif // defined(_LIBUNWIND_CHECK_LINUX_SIGRETURN) &&
+       // defined(_LIBUNWIND_TARGET_I386)
+
+#if defined(_LIBUNWIND_CHECK_LINUX_SIGRETURN) &&                               \
+    (defined(_LIBUNWIND_TARGET_I386) || defined(_LIBUNWIND_TARGET_X86_64))
+// A call through a null pointer leaves no frame to look up, only the return
+// address the call pushed. Continue at the caller.
+template <typename A, typename R> void UnwindCursor<A, R>::skipNullFrame() {
+  const pint_t sp = static_cast<pint_t>(_registers.getSP());
+  if (_registers.getIP() != 0 || !isReadableAddr(sp))
+    return;
+  _registers.setIP(_addressSpace.getP(sp));
+  _registers.setSP(sp + sizeof(pint_t));
+  _isSignalFrame = false;
+}
+#endif
 
 #if defined(_LIBUNWIND_CHECK_HAIKU_SIGRETURN)
 template <typename A, typename R>

@@ -8,7 +8,7 @@
 //===----------------------------------------------------------------------===//
 
 // Ensure that leaf function can be unwund.
-// REQUIRES: target={{(aarch64|loongarch64|riscv64|s390x|x86_64)-.+}}
+// REQUIRES: target={{(aarch64|loongarch64|riscv64|s390x|x86_64)-.+|i.86-.+-linux-.+}}
 // UNSUPPORTED: target={{.*-windows.*}}
 
 // TODO: Figure out why this fails with Memory Sanitizer.
@@ -19,7 +19,10 @@
 //  (a) musl disables emission of unwind information for its build, and
 //  (b) musl's signal trampolines don't include unwind information
 //
-// XFAIL: target={{.*}}-musl
+// aarch64, riscv64 and x86 pass: no frame of the libc lies between the fault
+// and main, and libunwind recognises the trampoline by its instructions.
+//
+// XFAIL: target={{(loongarch64|s390x)-.+}}-musl
 
 #undef NDEBUG
 #include "support/func_bounds.h"
